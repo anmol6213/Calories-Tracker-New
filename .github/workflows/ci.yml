@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:ci
+      - run: npm run build:web
+        env:
+          EXPO_PUBLIC_SITE_URL: https://example.com
+      - run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true # Expo's build-tool dependencies report advisories; review, don't block
