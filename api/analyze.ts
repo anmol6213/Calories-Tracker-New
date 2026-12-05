@@ -7,7 +7,7 @@ import { clientIp, header, type ApiRequest, type ApiResponse } from '../lib/serv
 
 const UPSTREAM_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const UPSTREAM_TIMEOUT_MS = 25_000;
-const DEFAULT_MODEL = 'google/gemini-2.5-flash';
+const DEFAULT_MODEL = 'google/gemini-3.7-flash';
 
 const limiter = createRateLimiter({ limit: 10, windowMs: 60_000 });
 
@@ -73,7 +73,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       body: JSON.stringify({
         model: process.env.OPENROUTER_MODEL || DEFAULT_MODEL,
         temperature: 0.2,
-        max_tokens: 1000,
+        // Reasoning models spend part of this budget on thinking, so keep it generous.
+        max_tokens: 4000,
+        reasoning: { effort: 'low' },
         messages: buildMessages(image.mime, image.data),
       }),
     });
