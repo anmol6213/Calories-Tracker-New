@@ -19,4 +19,3 @@ jobs:
         env:
           EXPO_PUBLIC_SITE_URL: https://example.com
       - run: npm audit --omit=dev --audit-level=high
-        continue-on-error: true # Expo's build-tool dependencies report advisories; review, don't block

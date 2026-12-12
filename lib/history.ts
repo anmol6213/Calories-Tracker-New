@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { historyEntrySchema, type FoodItem, type HistoryEntry } from './schema';
+import { historyEntrySchema, type FoodItem, type HistoryEntry, type MealType } from './schema';
 
 export const HISTORY_KEY = 'ct.history.v1';
 export const MAX_ENTRIES = 500;
@@ -24,10 +24,16 @@ async function save(entries: HistoryEntry[]) {
   await AsyncStorage.setItem(HISTORY_KEY, JSON.stringify(entries.slice(0, MAX_ENTRIES)));
 }
 
-export async function addEntry(items: FoodItem[], totalCalories: number, now: Date = new Date()): Promise<HistoryEntry> {
+export async function addEntry(
+  items: FoodItem[],
+  totalCalories: number,
+  now: Date = new Date(),
+  mealType?: MealType,
+): Promise<HistoryEntry> {
   const entry: HistoryEntry = {
     id: `${now.getTime()}-${Math.random().toString(36).slice(2, 8)}`,
     createdAt: now.toISOString(),
+    mealType,
     items,
     totalCalories,
   };

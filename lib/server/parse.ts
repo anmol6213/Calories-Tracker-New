@@ -16,6 +16,13 @@ const clampCalories = (n: unknown): number => {
   return Math.min(5000, Math.max(0, Math.round(v)));
 };
 
+const optGrams = (n: unknown): number | undefined => {
+  if (n === undefined || n === null || n === '') return undefined;
+  const v = typeof n === 'number' ? n : Number(n);
+  if (!Number.isFinite(v)) return undefined;
+  return Math.min(2000, Math.max(0, Math.round(v * 10) / 10));
+};
+
 const cleanText = (v: unknown, max: number): string | undefined => {
   if (typeof v !== 'string') return undefined;
   const t = v.replace(/\s+/g, ' ').trim().slice(0, max);
@@ -36,7 +43,14 @@ export function normalizeResult(raw: unknown): AnalysisResult {
       const e = (entry && typeof entry === 'object' ? entry : {}) as Record<string, unknown>;
       const name = cleanText(e.name, 80);
       if (!name) return null;
-      return { name, quantity: cleanText(e.quantity, 60), calories: clampCalories(e.calories) };
+      return {
+        name,
+        quantity: cleanText(e.quantity, 60),
+        calories: clampCalories(e.calories),
+        proteinG: optGrams(e.proteinG),
+        carbsG: optGrams(e.carbsG),
+        fatG: optGrams(e.fatG),
+      };
     })
     .filter((i): i is NonNullable<typeof i> => i !== null);
 

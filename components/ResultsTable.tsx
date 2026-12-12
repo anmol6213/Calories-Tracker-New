@@ -1,27 +1,38 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, radius, space, type } from '@/constants/theme';
+import { colors, space, type } from '@/constants/theme';
 import type { FoodItem } from '@/lib/schema';
 
 type Props = { items: FoodItem[]; totalCalories: number; notes?: string };
 
+const macroLine = (i: FoodItem) => {
+  const parts = [
+    i.proteinG !== undefined ? `P ${Math.round(i.proteinG)}g` : null,
+    i.carbsG !== undefined ? `C ${Math.round(i.carbsG)}g` : null,
+    i.fatG !== undefined ? `F ${Math.round(i.fatG)}g` : null,
+  ].filter(Boolean);
+  return parts.length ? parts.join(' · ') : null;
+};
+
 export default function ResultsTable({ items, totalCalories, notes }: Props) {
   return (
     <View accessibilityLabel="Estimated calories">
-      <View style={styles.table}>
-        {items.map((item, i) => (
+      {items.map((item, i) => {
+        const macros = macroLine(item);
+        return (
           <View key={`${item.name}-${i}`} style={[styles.row, i > 0 && styles.rowBorder]}>
             <View style={styles.name}>
-              <Text style={type.body}>{item.name}</Text>
+              <Text style={styles.itemName}>{item.name}</Text>
               {item.quantity ? <Text style={type.small}>{item.quantity}</Text> : null}
+              {macros ? <Text style={styles.macros}>{macros}</Text> : null}
             </View>
             <Text style={styles.kcal}>{item.calories} kcal</Text>
           </View>
-        ))}
-        <View style={[styles.row, styles.total]}>
-          <Text style={styles.totalLabel}>Total</Text>
-          <Text style={styles.totalValue}>{totalCalories} kcal</Text>
-        </View>
+        );
+      })}
+      <View style={[styles.row, styles.total]}>
+        <Text style={styles.totalLabel}>Total</Text>
+        <Text style={styles.totalValue}>{totalCalories} kcal</Text>
       </View>
       {notes ? <Text style={[type.small, styles.notes]}>{notes}</Text> : null}
     </View>
@@ -29,13 +40,14 @@ export default function ResultsTable({ items, totalCalories, notes }: Props) {
 }
 
 const styles = StyleSheet.create({
-  table: { borderWidth: 1, borderColor: colors.border, borderRadius: radius, overflow: 'hidden' },
-  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 12, paddingHorizontal: space.md },
+  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 12 },
   rowBorder: { borderTopWidth: 1, borderTopColor: colors.border },
   name: { flex: 1, paddingRight: space.md },
+  itemName: { ...type.body, fontWeight: '600' },
+  macros: { fontSize: 12, color: colors.faint, marginTop: 2 },
   kcal: { ...type.body, fontVariant: ['tabular-nums'] },
-  total: { backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border },
-  totalLabel: { ...type.body, fontWeight: '700' },
-  totalValue: { ...type.body, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  total: { borderTopWidth: 2, borderTopColor: colors.text, marginTop: space.xs },
+  totalLabel: { ...type.h2 },
+  totalValue: { ...type.h2, fontVariant: ['tabular-nums'] },
   notes: { marginTop: space.sm },
 });

@@ -41,3 +41,12 @@ describe('normalizeResult', () => {
     expect(r.items[0].name.length).toBeLessThanOrEqual(80);
   });
 });
+
+describe('normalizeResult macros', () => {
+  it('keeps clamped macros and leaves missing ones undefined', () => {
+    const r = normalizeResult({ items: [{ name: 'Paneer', calories: 300, proteinG: '18.26', carbsG: -4, fatG: 99999 }, { name: 'Roti', calories: 100 }] });
+    expect(r.items[0]).toMatchObject({ proteinG: 18.3, carbsG: 0, fatG: 2000 });
+    expect(r.items[1].proteinG).toBeUndefined();
+    expect(analysisResultSchema.safeParse(r).success).toBe(true);
+  });
+});

@@ -45,6 +45,13 @@ describe('history', () => {
     expect(await loadHistory()).toEqual([]);
   });
 
+  it('stores the meal type and still loads old entries without one', async () => {
+    const e = await addEntry(items, 200, new Date('2026-12-01T08:00:00'), 'breakfast');
+    await AsyncStorage.setItem(HISTORY_KEY, JSON.stringify([e, { id: 'old', createdAt: '2026-11-01T08:00:00.000Z', items, totalCalories: 50 }]));
+    const loaded = await loadHistory();
+    expect(loaded.map((x) => x.mealType)).toEqual(['breakfast', undefined]);
+  });
+
   it('dayKey uses the local calendar date', () => {
     expect(dayKey(new Date(2026, 11, 5, 23, 30).toISOString())).toBe('2026-12-05');
   });
