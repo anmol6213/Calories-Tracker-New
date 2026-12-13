@@ -7,6 +7,7 @@ import Button from '@/components/Button';
 import Card from '@/components/Card';
 import EmptyPlate from '@/components/EmptyPlate';
 import { ResultSkeleton } from '@/components/Motion';
+import Marquee from '@/components/Marquee';
 import HowItWorks from '@/components/HowItWorks';
 import LoadingNote from '@/components/LoadingNote';
 import QuickAdd from '@/components/QuickAdd';
@@ -268,6 +269,7 @@ export default function ScanScreen() {
       </Head>
 
       {hero}
+      <Marquee />
 
       {wide ? (
         <View style={styles.cols}>

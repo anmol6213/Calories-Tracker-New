@@ -14,7 +14,7 @@ function Chip({ pos, dot, text, dark }: { pos: ViewStyle; dot?: string; text: st
   return (
     <Float period={2100 + text.length * 70} amp={dark ? 4 : 7} style={[styles.chip, dark && styles.chipDark, pos]}>
       {dot ? <View style={[styles.dot, { backgroundColor: dot }]} /> : null}
-      <Text style={[styles.chipText, dark && { color: colors.cream }]}>{text}</Text>
+      <Text style={[styles.chipText, dark && { color: colors.accentText }]}>{text}</Text>
     </Float>
   );
 }
@@ -37,8 +37,8 @@ export default function FoodCollage() {
 const styles = StyleSheet.create({
   wrap: { width: '100%', aspectRatio: 1, maxWidth: 520, alignSelf: 'center' },
   photo: { position: 'absolute', backgroundColor: colors.surface, borderWidth: 6, borderColor: colors.bg },
-  chip: { position: 'absolute', flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.card, paddingHorizontal: 14, paddingVertical: 9, borderRadius: 999, borderWidth: 1, borderColor: colors.border, shadowColor: '#10130F', shadowOpacity: 0.14, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 4 },
-  chipDark: { backgroundColor: colors.ink, borderColor: colors.ink },
+  chip: { position: 'absolute', flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: 'rgba(20,24,19,0.78)', paddingHorizontal: 14, paddingVertical: 9, borderRadius: 999, borderWidth: 1, borderColor: 'rgba(255,255,255,0.16)', shadowColor: '#000000', shadowOpacity: 0.14, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 4 },
+  chipDark: { backgroundColor: colors.accent, borderColor: colors.accent },
   chipText: { fontSize: 14, fontWeight: '700', color: colors.text },
   dot: { width: 10, height: 10, borderRadius: 5 },
 });
