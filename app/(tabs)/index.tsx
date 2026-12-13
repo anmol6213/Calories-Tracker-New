@@ -9,7 +9,7 @@ import EmptyPlate from '@/components/EmptyPlate';
 import { ResultSkeleton } from '@/components/Motion';
 import ResultCard from '@/components/ResultCard';
 import Screen, { useIsWide } from '@/components/Screen';
-import ThaliHero from '@/components/ThaliHero';
+import FoodCollage from '@/components/FoodCollage';
 import TodayCard from '@/components/TodayCard';
 import { MEAL_COLOR, colors, radius, space, type } from '@/constants/theme';
 import { addEntry, dayKey, loadHistory } from '@/lib/history';
@@ -123,7 +123,7 @@ export default function ScanScreen() {
         ) : (
           <View style={styles.drop}>
             <EmptyPlate />
-            <Text style={styles.dropTitle}>Snap your thali</Text>
+            <Text style={styles.dropTitle}>Snap your plate</Text>
             <Text style={[type.small, styles.center]}>A clear, well-lit shot from above works best. JPG, PNG or WebP.</Text>
           </View>
         )}
@@ -201,20 +201,20 @@ export default function ScanScreen() {
       <View style={styles.heroText}>
         <View style={styles.pill}>
           <View style={styles.pillDot} />
-          <Text style={styles.pillText}>Made for Indian plates</Text>
+          <Text style={styles.pillText}>AI photo calorie counter</Text>
         </View>
         <Text accessibilityRole="header" style={[type.hero, styles.heroTitle]}>
-          Know what’s on your <Text style={styles.mark}>thali.</Text>
+          Know what’s on your <Text style={styles.mark}>plate.</Text>
         </Text>
         <Text style={[type.body, styles.heroLead]}>
-          Snap one photo. Get calories and macros for every dal, sabzi and roti, then fix the portion in a tap. Free, no account, and your photos aren’t stored.
+          Snap a photo of any meal. Get calories and macros for every item on the plate, then fix the portion in a tap. Free, no account, and your photos aren’t stored.
         </Text>
         <View style={styles.heroCta}>
           <Button label="Scan a meal" onPress={() => run('library')} disabled={busy} />
         </View>
       </View>
       <View style={styles.heroArt}>
-        <ThaliHero />
+        <FoodCollage />
       </View>
     </View>
   ) : (
@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
   heroTitle: { marginTop: space.md, marginBottom: space.md },
   heroLead: { fontSize: 18, lineHeight: 28, color: colors.muted, maxWidth: 520 },
   heroCta: { marginTop: space.lg, width: 220 },
-  mark: { backgroundColor: colors.turmeric, color: colors.ink },
+  mark: { color: colors.accent },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
   pillDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent },
   pillText: { fontSize: 13, fontWeight: '700', color: colors.text },

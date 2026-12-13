@@ -8,7 +8,7 @@ import { useIsWide } from '@/hooks/useIsWide';
 
 export { useIsWide };
 
-const GLOW = 'radial-gradient(900px 520px at 88% -8%, rgba(242,176,30,0.30), transparent 60%), radial-gradient(700px 480px at -5% 6%, rgba(229,67,45,0.13), transparent 60%)';
+const GLOW = 'radial-gradient(900px 520px at 88% -8%, rgba(190,235,90,0.32), transparent 60%), radial-gradient(700px 480px at -5% 6%, rgba(23,128,63,0.10), transparent 60%)';
 
 export default function Screen({ children, maxWidth }: { children: React.ReactNode; maxWidth?: number }) {
   const insets = useSafeAreaInsets();

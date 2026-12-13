@@ -20,6 +20,13 @@ const jsonLd = {
   ...(SITE ? { url: SITE } : {}),
 };
 
+const FACE = (name: string, w: string, file: string) =>
+  `@font-face{font-family:${name};font-weight:${w};font-display:swap;src:url(/fonts/${file}) format('truetype')}`;
+const FONT_CSS = ['DMSans', 'System']
+  .flatMap((n) => [FACE(n, '300 400', 'dm-400.ttf'), FACE(n, '500', 'dm-500.ttf'), FACE(n, '600 900', 'dm-700.ttf')])
+  .concat(FACE('Bricolage', '100 900', 'bricolage-800.ttf'))
+  .join('');
+
 export default function Root({ children }: PropsWithChildren) {
   return (
     <html lang="en">
@@ -27,7 +34,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="theme-color" content="#2A1A14" />
+        <meta name="theme-color" content="#10130F" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Calories Tracker" />
         <meta property="og:title" content={TITLE} />
@@ -47,6 +54,7 @@ export default function Root({ children }: PropsWithChildren) {
         <link rel="icon" href="/favicon.png" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <ScrollViewStyleReset />
+        <style dangerouslySetInnerHTML={{ __html: FONT_CSS }} />
       </head>
       <body>{children}</body>
     </html>
