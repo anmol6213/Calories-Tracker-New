@@ -10,7 +10,7 @@ import { ResultSkeleton } from '@/components/Motion';
 import ResultCard from '@/components/ResultCard';
 import Screen, { useIsWide } from '@/components/Screen';
 import TodayCard from '@/components/TodayCard';
-import { colors, radius, space, type } from '@/constants/theme';
+import { MEAL_COLOR, colors, radius, space, type } from '@/constants/theme';
 import { addEntry, dayKey, loadHistory } from '@/lib/history';
 import { MEAL_LABEL, caloriesByMeal, totalsForDay } from '@/lib/nutrition';
 import type { AnalysisResult, FoodItem, HistoryEntry, MealType } from '@/lib/schema';
@@ -19,6 +19,11 @@ import { analyzeImage } from '@/services/analyze';
 import { prepareImage } from '@/services/image';
 
 type Phase = 'idle' | 'loading' | 'done' | 'error';
+
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+}
 
 export default function ScanScreen() {
   const wide = useIsWide();
@@ -41,7 +46,7 @@ export default function ScanScreen() {
   const todayKey = dayKey(new Date().toISOString());
   const today = useMemo(() => totalsForDay(entries, todayKey), [entries, todayKey]);
   const meals = useMemo(() => caloriesByMeal(entries, todayKey), [entries, todayKey]);
-  const recent = entries.slice(0, 3);
+  const todayEntries = entries.filter((e) => dayKey(e.createdAt) === todayKey);
   const busy = phase === 'loading';
 
   const analyze = async (base64: string, hint?: string) => {
@@ -117,7 +122,7 @@ export default function ScanScreen() {
         ) : (
           <View style={styles.drop}>
             <EmptyPlate />
-            <Text style={styles.dropTitle}>Add a photo of your meal</Text>
+            <Text style={styles.dropTitle}>Snap your thali</Text>
             <Text style={[type.small, styles.center]}>A clear, well-lit shot from above works best. JPG, PNG or WebP.</Text>
           </View>
         )}
@@ -163,23 +168,31 @@ export default function ScanScreen() {
   const sideColumn = (
     <View style={styles.stack}>
       <TodayCard totals={today} meals={meals} goal={goal} onGoalChange={changeGoal} compact={!wide} />
-      {wide && recent.length > 0 ? (
-        <Card>
-          <Text style={type.label}>Recent meals</Text>
-          {recent.map((e, i) => (
-            <View key={e.id} style={[styles.recent, i > 0 && styles.recentBorder]}>
-              <View style={styles.recentText}>
-                <Text style={styles.recentName} numberOfLines={1}>
-                  {e.items.map((x) => x.name).join(', ')}
-                </Text>
-                <Text style={type.small}>{e.mealType ? MEAL_LABEL[e.mealType] : 'Meal'}</Text>
-              </View>
-              <Text style={styles.recentKcal}>{e.totalCalories} kcal</Text>
-            </View>
-          ))}
-        </Card>
-      ) : null}
     </View>
+  );
+
+  const diary = (
+    <Card>
+      <Text style={type.label}>Today's diary</Text>
+      {todayEntries.length === 0 ? (
+        <Text style={[type.small, styles.diaryEmpty]}>Nothing logged yet. Your first meal of the day lands here.</Text>
+      ) : (
+        todayEntries.map((e, i) => (
+          <View key={e.id} style={[styles.recent, i > 0 && styles.recentBorder]}>
+            <View style={[styles.mealDot, { backgroundColor: MEAL_COLOR[e.mealType ?? 'other'] }]} />
+            <View style={styles.recentText}>
+              <Text style={styles.recentName} numberOfLines={1}>
+                {e.items.map((x) => x.name).join(', ')}
+              </Text>
+              <Text style={type.small}>
+                {(e.mealType ? MEAL_LABEL[e.mealType] : 'Meal') + ' · ' + new Date(e.createdAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
+              </Text>
+            </View>
+            <Text style={styles.recentKcal}>{e.totalCalories} kcal</Text>
+          </View>
+        ))
+      )}
+    </Card>
   );
 
   return (
@@ -189,10 +202,11 @@ export default function ScanScreen() {
         <meta name="description" content="Take or upload a photo of your meal and get an estimate of calories and macros for each food item. Free, no account, photos are not stored." />
       </Head>
 
-      <Text accessibilityRole="header" style={[wide ? type.display : type.h1, styles.title]}>
-        Estimate calories from a <Text style={styles.titleItalic}>photo</Text>
+      <Text style={[type.label, styles.eyebrow]}>{greeting()}</Text>
+      <Text accessibilityRole="header" style={[type.display, styles.title]}>
+        Aaj kay <Text style={styles.titleItalic}>khalla?</Text>
       </Text>
-      <Text style={[type.body, styles.lead]}>Snap your meal, fix the portion, and watch the day fill up.</Text>
+      <Text style={[type.body, styles.lead]}>Snap your plate, fix the portion, and the day fills up on its own.</Text>
 
       {wide ? (
         <View style={styles.cols}>
@@ -203,6 +217,7 @@ export default function ScanScreen() {
         <View style={styles.stack}>
           {sideColumn}
           {scanColumn}
+          {diary}
         </View>
       )}
 
@@ -212,8 +227,11 @@ export default function ScanScreen() {
 }
 
 const styles = StyleSheet.create({
+  eyebrow: { marginBottom: space.xs },
+  mealDot: { width: 10, height: 10, borderRadius: 5 },
+  diaryEmpty: { marginTop: space.sm },
   title: { marginBottom: space.sm },
-  titleItalic: { ...type.italic, color: colors.accent },
+  titleItalic: { color: colors.accent },
   lead: { color: colors.muted, marginBottom: space.lg },
   cols: { flexDirection: 'row', gap: space.lg, alignItems: 'flex-start' },
   main: { flex: 3 },

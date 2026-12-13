@@ -23,7 +23,7 @@ export default function TabLayout() {
         tabBarLabelStyle: { fontSize: wide ? 15 : 12, lineHeight: 16, marginBottom: wide ? 0 : 4, fontWeight: '700' },
         tabBarIconStyle: wide ? undefined : { marginTop: 4 },
       }}>
-      <Tabs.Screen name="index" options={{ title: 'Scan', tabBarIcon: icon('camera-outline') }} />
+      <Tabs.Screen name="index" options={{ title: 'Today', tabBarIcon: icon('restaurant-outline') }} />
       <Tabs.Screen name="history" options={{ title: 'History', tabBarIcon: icon('bar-chart-outline') }} />
       <Tabs.Screen name="about" options={{ title: 'About', tabBarIcon: icon('information-circle-outline') }} />
     </Tabs>
