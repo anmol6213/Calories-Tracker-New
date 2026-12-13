@@ -48,7 +48,7 @@ export const fonts = {
 };
 
 export const shadow: ViewStyle = Platform.select({
-  web: { boxShadow: '0 1px 0 rgba(27,23,18,0.04), 0 4px 14px rgba(27,23,18,0.05)' } as ViewStyle,
+  web: { boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.06), 0 18px 40px rgba(0,0,0,0.35)' } as ViewStyle,
   default: { shadowColor: '#2A1A14', shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
 })!;
 
@@ -63,7 +63,7 @@ const serif = (size: number, lineHeight: number, color: string = colors.text): T
 
 export const type = {
   display: serif(38, 42),
-  hero: serif(64, 74),
+  hero: serif(76, 82),
   h1: serif(32, 38),
   num: serif(34, 38),
   h2: { fontFamily: fonts.body, fontSize: 17, lineHeight: 24, fontWeight: '600' as const, color: colors.text },

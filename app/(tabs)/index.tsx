@@ -7,6 +7,7 @@ import Button from '@/components/Button';
 import Card from '@/components/Card';
 import EmptyPlate from '@/components/EmptyPlate';
 import { ResultSkeleton } from '@/components/Motion';
+import GlowButton from '@/components/GlowButton';
 import Marquee from '@/components/Marquee';
 import HowItWorks from '@/components/HowItWorks';
 import LoadingNote from '@/components/LoadingNote';
@@ -244,7 +245,7 @@ export default function ScanScreen() {
           Snap a photo of any meal. Get calories and macros for every item on the plate, then fix the portion in a tap. Free, no account, and your photos aren’t stored.
         </Text>
         <View style={styles.heroCta}>
-          <Button label="Scan a meal" onPress={() => run('library')} disabled={busy} />
+          <GlowButton label="Scan a meal" onPress={() => run('library')} disabled={busy} />
         </View>
       </Reveal>
       <Reveal delay={160} style={styles.heroArt}>
@@ -302,7 +303,7 @@ const styles = StyleSheet.create({
   heroArt: { flex: 1, paddingHorizontal: space.lg },
   heroTitle: { marginTop: space.md, marginBottom: space.md },
   heroLead: { fontSize: 18, lineHeight: 28, color: colors.muted, maxWidth: 520 },
-  heroCta: { marginTop: space.lg, width: 220 },
+  heroCta: { marginTop: space.xl, width: 250 },
   mark: { color: colors.accent },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
   pillDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent },
