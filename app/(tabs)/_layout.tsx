@@ -12,13 +12,13 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarPosition: wide ? 'left' : 'bottom',
-        tabBarVariant: wide ? 'material' : 'uikit',
+        tabBarPosition: 'bottom',
+        tabBarVariant: 'uikit',
         tabBarActiveTintColor: wide ? colors.cream : colors.accent,
         tabBarInactiveTintColor: wide ? '#B9A794' : colors.muted,
         tabBarActiveBackgroundColor: wide ? 'rgba(255,248,234,0.12)' : undefined,
         tabBarStyle: wide
-          ? { backgroundColor: colors.ink, borderRightWidth: 0, width: 220, minWidth: 220, maxWidth: 220, flexGrow: 0, flexBasis: 220, paddingTop: 28 }
+          ? { display: 'none' }
           : { backgroundColor: colors.card, borderTopColor: colors.border, height: 62 },
         tabBarLabelStyle: { fontSize: wide ? 15 : 12, lineHeight: 16, marginBottom: wide ? 0 : 4, fontWeight: '700' },
         tabBarIconStyle: wide ? undefined : { marginTop: 4 },

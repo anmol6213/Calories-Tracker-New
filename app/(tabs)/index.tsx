@@ -9,6 +9,7 @@ import EmptyPlate from '@/components/EmptyPlate';
 import { ResultSkeleton } from '@/components/Motion';
 import ResultCard from '@/components/ResultCard';
 import Screen, { useIsWide } from '@/components/Screen';
+import ThaliHero from '@/components/ThaliHero';
 import TodayCard from '@/components/TodayCard';
 import { MEAL_COLOR, colors, radius, space, type } from '@/constants/theme';
 import { addEntry, dayKey, loadHistory } from '@/lib/history';
@@ -195,6 +196,37 @@ export default function ScanScreen() {
     </Card>
   );
 
+  const hero = wide ? (
+    <View style={styles.hero}>
+      <View style={styles.heroText}>
+        <View style={styles.pill}>
+          <View style={styles.pillDot} />
+          <Text style={styles.pillText}>Made for Indian plates</Text>
+        </View>
+        <Text accessibilityRole="header" style={[type.hero, styles.heroTitle]}>
+          Know what’s on your <Text style={styles.mark}>thali.</Text>
+        </Text>
+        <Text style={[type.body, styles.heroLead]}>
+          Snap one photo. Get calories and macros for every dal, sabzi and roti, then fix the portion in a tap. Free, no account, and your photos aren’t stored.
+        </Text>
+        <View style={styles.heroCta}>
+          <Button label="Scan a meal" onPress={() => run('library')} disabled={busy} />
+        </View>
+      </View>
+      <View style={styles.heroArt}>
+        <ThaliHero />
+      </View>
+    </View>
+  ) : (
+    <>
+      <Text style={[type.label, styles.eyebrow]}>{greeting()}</Text>
+      <Text accessibilityRole="header" style={[type.display, styles.title]}>
+        Aaj kay <Text style={styles.titleItalic}>khalla?</Text>
+      </Text>
+      <Text style={[type.body, styles.lead]}>Snap your plate, fix the portion, and the day fills up on its own.</Text>
+    </>
+  );
+
   return (
     <Screen>
       <Head>
@@ -202,16 +234,15 @@ export default function ScanScreen() {
         <meta name="description" content="Take or upload a photo of your meal and get an estimate of calories and macros for each food item. Free, no account, photos are not stored." />
       </Head>
 
-      <Text style={[type.label, styles.eyebrow]}>{greeting()}</Text>
-      <Text accessibilityRole="header" style={[type.display, styles.title]}>
-        Aaj kay <Text style={styles.titleItalic}>khalla?</Text>
-      </Text>
-      <Text style={[type.body, styles.lead]}>Snap your plate, fix the portion, and the day fills up on its own.</Text>
+      {hero}
 
       {wide ? (
         <View style={styles.cols}>
           <View style={styles.main}>{scanColumn}</View>
-          <View style={styles.side}>{sideColumn}</View>
+          <View style={styles.side}>
+              {sideColumn}
+              {diary}
+            </View>
         </View>
       ) : (
         <View style={styles.stack}>
@@ -227,6 +258,16 @@ export default function ScanScreen() {
 }
 
 const styles = StyleSheet.create({
+  hero: { flexDirection: 'row', alignItems: 'center', gap: space.xxl, marginBottom: space.xxl, paddingTop: space.md },
+  heroText: { flex: 1.15 },
+  heroArt: { flex: 1, paddingHorizontal: space.lg },
+  heroTitle: { marginTop: space.md, marginBottom: space.md },
+  heroLead: { fontSize: 18, lineHeight: 28, color: colors.muted, maxWidth: 520 },
+  heroCta: { marginTop: space.lg, width: 220 },
+  mark: { backgroundColor: colors.turmeric, color: colors.ink },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
+  pillDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent },
+  pillText: { fontSize: 13, fontWeight: '700', color: colors.text },
   eyebrow: { marginBottom: space.xs },
   mealDot: { width: 10, height: 10, borderRadius: 5 },
   diaryEmpty: { marginTop: space.sm },
@@ -235,7 +276,7 @@ const styles = StyleSheet.create({
   lead: { color: colors.muted, marginBottom: space.lg },
   cols: { flexDirection: 'row', gap: space.lg, alignItems: 'flex-start' },
   main: { flex: 3 },
-  side: { flex: 2 },
+  side: { flex: 2, gap: space.md },
   stack: { gap: space.md },
   drop: { alignItems: 'center', gap: space.sm, paddingVertical: space.xl, paddingHorizontal: space.md, borderRadius: radius.card - 6, backgroundColor: colors.surface },
   dropTitle: { ...type.h2, marginTop: space.sm },

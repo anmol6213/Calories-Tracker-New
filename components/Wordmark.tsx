@@ -2,9 +2,9 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '@/constants/theme';
 
-export default function Wordmark() {
+export default function Wordmark({ flush }: { flush?: boolean }) {
   return (
-    <View style={styles.row} accessibilityRole="text" accessibilityLabel="Calories Tracker">
+    <View style={[styles.row, flush && { marginBottom: 0 }]} accessibilityRole="text" accessibilityLabel="Calories Tracker">
       <View style={styles.mark}>
         <View style={[styles.dot, { backgroundColor: colors.accent }]} />
         <View style={[styles.dot, { backgroundColor: colors.turmeric }]} />

@@ -61,6 +61,7 @@ const serif = (size: number, lineHeight: number, color: string = colors.text): T
 
 export const type = {
   display: serif(38, 42),
+  hero: serif(72, 72),
   h1: serif(32, 38),
   num: serif(34, 38),
   h2: { fontSize: 17, lineHeight: 24, fontWeight: '600' as const, color: colors.text },
@@ -72,4 +73,4 @@ export const type = {
 
 export { serif };
 
-export const WIDE_BREAKPOINT = 100000;
+export const WIDE_BREAKPOINT = 900;
