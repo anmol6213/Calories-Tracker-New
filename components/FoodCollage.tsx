@@ -1,69 +1,62 @@
-import { BlurView } from 'expo-blur';
-import { LinearGradient } from 'expo-linear-gradient';
-import React from 'react';
-import { Image, Platform, StyleSheet, Text, View, type ImageStyle, type ViewStyle } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, Easing, Image, Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { Float } from '@/components/Anim';
-import { colors } from '@/constants/theme';
+import { colors, fonts } from '@/constants/theme';
 
 // Free-to-use photos from Pexels (https://www.pexels.com/license/).
 const px = (id: number, w: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const native = Platform.OS !== 'web';
 
-const glow: ViewStyle =
-  Platform.OS === 'web'
-    ? ({ backgroundImage: 'radial-gradient(closest-side, rgba(198,245,74,0.28), transparent)' } as unknown as ViewStyle)
-    : { backgroundColor: 'rgba(198,245,74,0.06)' };
-
-function Photo({ id, w, style }: { id: number; w: number; style: ImageStyle }) {
-  return <Image source={{ uri: px(id, w) }} resizeMode="cover" accessible={false} style={[styles.photo, style]} />;
+/** Flat round sticker that wobbles slowly. */
+function Sticker() {
+  const v = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const t = { duration: 2600, easing: Easing.inOut(Easing.sin), useNativeDriver: native };
+    const loop = Animated.loop(Animated.sequence([Animated.timing(v, { toValue: 1, ...t }), Animated.timing(v, { toValue: 0, ...t })]));
+    loop.start();
+    return () => loop.stop();
+  }, [v]);
+  const rotate = v.interpolate({ inputRange: [0, 1], outputRange: ['-14deg', '-4deg'] });
+  return (
+    <Animated.View style={[styles.sticker, { transform: [{ rotate }] }]}>
+      <Text style={styles.stickerText}>PHOTO IN.</Text>
+      <Text style={styles.stickerText}>CALORIES OUT.</Text>
+    </Animated.View>
+  );
 }
 
-function Chip({ pos, dot, text, lime }: { pos: ViewStyle; dot?: string; text: string; lime?: boolean }) {
-  const inner = (
-    <>
-      {dot ? <View style={[styles.dot, { backgroundColor: dot }]} /> : null}
-      <Text style={[styles.chipText, lime && { color: colors.accentText }]}>{text}</Text>
-    </>
-  );
+function Chip({ pos, dot, text, hot }: { pos: ViewStyle; dot?: string; text: string; hot?: boolean }) {
   return (
-    <Float period={2100 + text.length * 70} amp={lime ? 4 : 7} style={[styles.chip, pos]}>
-      {lime ? (
-        <LinearGradient colors={['#DFFF7A', '#B4E93A']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.inner}>
-          {inner}
-        </LinearGradient>
-      ) : (
-        <BlurView intensity={40} tint="dark" style={[styles.inner, styles.glass]}>
-          {inner}
-        </BlurView>
-      )}
+    <Float period={2100 + text.length * 70} amp={5} style={[styles.chip, hot && styles.chipHot, pos]}>
+      {dot ? <View style={[styles.dot, { backgroundColor: dot }]} /> : null}
+      <Text style={[styles.chipText, hot && { color: '#FFFFFF' }]}>{text}</Text>
     </Float>
   );
 }
 
-/** Photo collage with glass chips showing an example result. Decorative only. */
+/** Arch-framed photo, a round cut-out, a sticker and flat example chips. Decorative only. */
 export default function FoodCollage() {
   return (
     <View style={styles.wrap} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <View style={[styles.glow, glow]} />
-      <Photo id={1640777} w={900} style={{ left: 0, top: 0, width: '70%', height: '88%', borderRadius: 48 }} />
-      <LinearGradient pointerEvents="none" colors={['rgba(14,17,13,0)', 'rgba(14,17,13,0.7)']} style={styles.fade} />
-      <Photo id={4828250} w={600} style={{ right: 0, top: '8%', width: '46%', height: '38%', borderRadius: 34 }} />
-      <Photo id={3794378} w={600} style={{ right: '4%', bottom: 0, width: '48%', height: '36%', borderRadius: 34 }} />
-      <Chip pos={{ top: '6%', left: '-4%' }} dot={colors.protein} text="Protein 38 g" />
-      <Chip pos={{ top: '50%', right: '-3%' }} dot={colors.carbs} text="Carbs 54 g" />
-      <Chip pos={{ bottom: '24%', left: '2%' }} dot={colors.fat} text="Fat 22 g" />
-      <Chip pos={{ bottom: '4%', left: '14%' }} text="Example · 520 kcal" lime />
+      <Image source={{ uri: px(1640777, 900) }} resizeMode="cover" accessible={false} style={styles.arch} />
+      <Image source={{ uri: px(3794378, 500) }} resizeMode="cover" accessible={false} style={styles.round} />
+      <Sticker />
+      <Chip pos={{ top: '44%', right: '-2%' }} dot={colors.protein} text="Protein 38 g" />
+      <Chip pos={{ top: '57%', right: '5%' }} dot={colors.carbs} text="Carbs 54 g" />
+      <Chip pos={{ top: '70%', right: '-3%' }} dot={colors.fat} text="Fat 22 g" />
+      <Chip pos={{ bottom: '2%', left: '30%' }} text="Example · 520 kcal" hot />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { width: '100%', aspectRatio: 1, maxWidth: 520, alignSelf: 'center' },
-  glow: { position: 'absolute', left: '-10%', top: '-10%', width: '120%', height: '120%', borderRadius: 999 },
-  photo: { position: 'absolute', backgroundColor: colors.surface, borderWidth: 6, borderColor: colors.bg },
-  fade: { position: 'absolute', left: 0, top: '58%', width: '70%', height: '30%', borderBottomLeftRadius: 48, borderBottomRightRadius: 48 },
-  chip: { position: 'absolute', borderRadius: 999, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)' },
-  inner: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 9 },
-  glass: { backgroundColor: 'rgba(20,24,19,0.45)' },
+  wrap: { width: '100%', aspectRatio: 1, maxWidth: 480, alignSelf: 'center' },
+  arch: { position: 'absolute', left: '8%', top: 0, width: '72%', height: '100%', borderTopLeftRadius: 999, borderTopRightRadius: 999, borderBottomLeftRadius: 28, borderBottomRightRadius: 28, backgroundColor: colors.inkSoft },
+  round: { position: 'absolute', left: 0, bottom: '6%', width: '34%', aspectRatio: 1, borderRadius: 999, borderWidth: 6, borderColor: colors.ink, backgroundColor: colors.inkSoft },
+  sticker: { position: 'absolute', right: '2%', top: '4%', width: 124, height: 124, borderRadius: 62, backgroundColor: colors.turmeric, alignItems: 'center', justifyContent: 'center' },
+  stickerText: { fontFamily: fonts.display, fontWeight: '800', fontSize: 14, lineHeight: 18, letterSpacing: 0.5, color: colors.text },
+  chip: { position: 'absolute', flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.card, paddingHorizontal: 14, paddingVertical: 9, borderRadius: 999 },
+  chipHot: { backgroundColor: colors.accent },
   chipText: { fontSize: 14, fontWeight: '700', color: colors.text },
   dot: { width: 10, height: 10, borderRadius: 5 },
 });

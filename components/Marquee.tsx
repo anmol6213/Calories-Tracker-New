@@ -40,10 +40,10 @@ export default function Marquee() {
 }
 
 const styles = StyleSheet.create({
-  wrap: { overflow: 'hidden', borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.border, paddingVertical: 14, marginBottom: 32 },
+  wrap: { overflow: 'hidden', backgroundColor: colors.turmeric, borderRadius: 24, paddingVertical: 16, marginBottom: 32 },
   track: { flexDirection: 'row', alignSelf: 'flex-start' },
   set: { flexDirection: 'row', flexShrink: 0 },
   item: { flexDirection: 'row', alignItems: 'center', gap: 28, marginRight: 28 },
-  word: { fontSize: 15, fontWeight: '700', color: colors.muted, letterSpacing: 1.4, textTransform: 'uppercase' },
+  word: { fontSize: 15, fontWeight: '700', color: colors.text, letterSpacing: 1.4, textTransform: 'uppercase' },
   dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.accent },
 });

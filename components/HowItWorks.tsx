@@ -1,4 +1,3 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useIsWide } from '@/hooks/useIsWide';
@@ -8,10 +7,10 @@ const STEPS = ['Snap a photo of your meal', 'Check each item and portion', 'Save
 
 function Tile({ title, body, style }: { title: string; body: string; style?: StyleProp<ViewStyle> }) {
   return (
-    <LinearGradient colors={['rgba(255,255,255,0.07)', 'rgba(255,255,255,0.02)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.tile, style]}>
+    <View style={[styles.tile, style]}>
       <Text style={styles.tileTitle}>{title}</Text>
       <Text style={type.small}>{body}</Text>
-    </LinearGradient>
+    </View>
   );
 }
 
@@ -23,14 +22,14 @@ export default function HowItWorks() {
       <Text style={type.label}>How it works</Text>
       <Text style={[type.display, styles.heading]}>Snap. Check. Track.</Text>
       <View style={row}>
-        <LinearGradient colors={['#DFFF7A', '#B4E93A']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.tile, styles.lime, wide && { flex: 1.3 }]}>
+        <View style={[styles.tile, styles.hot, wide && { flex: 1.3 }]}>
           {STEPS.map((s, i) => (
             <View key={s} style={styles.step}>
               <Text style={styles.stepN}>{i + 1}</Text>
               <Text style={styles.stepT}>{s}</Text>
             </View>
           ))}
-        </LinearGradient>
+        </View>
         <View style={[styles.col, wide && { flex: 1 }]}>
           <Tile title="Private by default" body="No account needed, and your photos aren’t stored." />
           <Tile title="Any cuisine" body="From pasta and sushi to dal and tacos." />
@@ -50,10 +49,10 @@ const styles = StyleSheet.create({
   row: { gap: space.md },
   rowWide: { flexDirection: 'row' },
   col: { gap: space.md },
-  tile: { borderRadius: radius.card + 6, padding: space.lg, borderWidth: 1, borderColor: 'rgba(255,255,255,0.10)', gap: 8, overflow: 'hidden' },
+  tile: { backgroundColor: colors.card, borderRadius: radius.card + 6, padding: space.lg, borderWidth: 1, borderColor: colors.border, gap: 8 },
   tileTitle: { fontSize: 19, fontWeight: '800', color: colors.text },
-  lime: { borderColor: 'transparent', gap: space.md, justifyContent: 'center' },
+  hot: { backgroundColor: colors.accent, borderColor: colors.accent, gap: space.md, justifyContent: 'center' },
   step: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  stepN: { width: 30, height: 30, borderRadius: 15, overflow: 'hidden', textAlign: 'center', lineHeight: 30, fontSize: 14, fontWeight: '800', color: colors.accentText, backgroundColor: 'rgba(14,17,13,0.14)' },
-  stepT: { flex: 1, fontFamily: fonts.display, fontWeight: '800', fontSize: 22, lineHeight: 28, color: colors.accentText, letterSpacing: -0.5 },
+  stepN: { width: 30, height: 30, borderRadius: 15, overflow: 'hidden', textAlign: 'center', lineHeight: 30, fontSize: 14, fontWeight: '800', color: '#FFFFFF', backgroundColor: 'rgba(255,255,255,0.22)' },
+  stepT: { flex: 1, fontFamily: fonts.display, fontWeight: '800', fontSize: 22, lineHeight: 28, color: '#FFFFFF', letterSpacing: -0.5 },
 });

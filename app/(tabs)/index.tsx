@@ -7,7 +7,6 @@ import Button from '@/components/Button';
 import Card from '@/components/Card';
 import EmptyPlate from '@/components/EmptyPlate';
 import { ResultSkeleton } from '@/components/Motion';
-import GlowButton from '@/components/GlowButton';
 import Marquee from '@/components/Marquee';
 import HowItWorks from '@/components/HowItWorks';
 import LoadingNote from '@/components/LoadingNote';
@@ -245,7 +244,7 @@ export default function ScanScreen() {
           Snap a photo of any meal. Get calories and macros for every item on the plate, then fix the portion in a tap. Free, no account, and your photos aren’t stored.
         </Text>
         <View style={styles.heroCta}>
-          <GlowButton label="Scan a meal" onPress={() => run('library')} disabled={busy} />
+          <Button label="Scan a meal" onPress={() => run('library')} disabled={busy} />
         </View>
       </Reveal>
       <Reveal delay={160} style={styles.heroArt}>
@@ -298,16 +297,16 @@ export default function ScanScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { flexDirection: 'row', alignItems: 'center', gap: space.xxl, marginBottom: space.xxl, paddingTop: space.md },
+  hero: { flexDirection: 'row', alignItems: 'center', gap: space.xxl, marginBottom: space.lg, padding: 56, backgroundColor: colors.ink, borderRadius: 44 },
   heroText: { flex: 1.15 },
   heroArt: { flex: 1, paddingHorizontal: space.lg },
-  heroTitle: { marginTop: space.md, marginBottom: space.md },
-  heroLead: { fontSize: 18, lineHeight: 28, color: colors.muted, maxWidth: 520 },
+  heroTitle: { marginTop: space.md, marginBottom: space.md, color: colors.cream },
+  heroLead: { fontSize: 18, lineHeight: 28, color: 'rgba(255,246,224,0.8)', maxWidth: 520 },
   heroCta: { marginTop: space.xl, width: 250 },
-  mark: { color: colors.accent },
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
-  pillDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent },
-  pillText: { fontSize: 13, fontWeight: '700', color: colors.text },
+  mark: { color: colors.turmeric },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', backgroundColor: 'rgba(255,246,224,0.12)', borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
+  pillDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.turmeric },
+  pillText: { fontSize: 13, fontWeight: '700', color: colors.cream },
   eyebrow: { marginBottom: space.xs },
   mealDot: { width: 10, height: 10, borderRadius: 5 },
   diaryEmpty: { marginTop: space.sm },
