@@ -1,12 +1,12 @@
 import React from 'react';
-import { Image, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Image, StyleSheet, Text, View, type ImageStyle, type ViewStyle } from 'react-native';
 import { Float } from '@/components/Anim';
 import { colors } from '@/constants/theme';
 
 // Free-to-use photos from Pexels (https://www.pexels.com/license/).
 const px = (id: number, w: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
-function Photo({ id, w, style }: { id: number; w: number; style: ViewStyle }) {
+function Photo({ id, w, style }: { id: number; w: number; style: ImageStyle }) {
   return <Image source={{ uri: px(id, w) }} resizeMode="cover" accessible={false} style={[styles.photo, style]} />;
 }
 
