@@ -9,7 +9,7 @@ const ROWS = [
   { key: 'fat', label: 'Fat', color: colors.fat },
 ] as const;
 
-export default function MacroBar({ macros }: { macros: Macros }) {
+export default function MacroBar({ macros, onDark }: { macros: Macros; onDark?: boolean }) {
   const total = macros.protein + macros.carbs + macros.fat;
   if (total <= 0) return null;
   return (
@@ -21,8 +21,8 @@ export default function MacroBar({ macros }: { macros: Macros }) {
         {ROWS.map((r) => (
           <View key={r.key} style={styles.legendItem}>
             <View style={[styles.dot, { backgroundColor: r.color }]} />
-            <Text style={type.small}>
-              {r.label} <Text style={styles.g}>{macros[r.key]} g</Text>
+            <Text style={[type.small, onDark && { color: '#CDBBA6' }]}>
+              {r.label} <Text style={[styles.g, onDark && { color: colors.cream }]}>{macros[r.key]} g</Text>
             </Text>
           </View>
         ))}

@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
   danger: { backgroundColor: colors.card, borderColor: colors.danger },
   off: { opacity: 0.5 },
   pressed: { opacity: 0.85 },
-  text: { fontSize: 15, fontWeight: '600', color: colors.text },
+  text: { fontSize: 15, fontWeight: '700', color: colors.text },
   textSmall: { fontSize: 14 },
   textPrimary: { color: colors.accentText },
   textDanger: { color: colors.danger },

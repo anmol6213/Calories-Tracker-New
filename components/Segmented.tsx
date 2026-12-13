@@ -32,7 +32,7 @@ export default function Segmented<T extends string | number>({ options, value, o
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', backgroundColor: colors.surface, borderRadius: radius.control, borderWidth: 1, borderColor: colors.border, padding: 3, gap: 3 },
   item: { flex: 1, minHeight: 36, borderRadius: radius.control - 3, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
-  active: { backgroundColor: colors.accent },
+  active: { backgroundColor: colors.ink },
   text: { fontSize: 13, fontWeight: '600', color: colors.muted },
-  textActive: { color: colors.accentText },
+  textActive: { color: colors.cream },
 });

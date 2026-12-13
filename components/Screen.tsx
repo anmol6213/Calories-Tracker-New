@@ -2,6 +2,7 @@ import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, space } from '@/constants/theme';
+import Wordmark from '@/components/Wordmark';
 import { useIsWide } from '@/hooks/useIsWide';
 
 export { useIsWide };
@@ -14,7 +15,10 @@ export default function Screen({ children, maxWidth }: { children: React.ReactNo
       style={styles.scroll}
       contentContainerStyle={[styles.content, { paddingTop: insets.top + (wide ? space.xl : space.lg) }, wide && { paddingHorizontal: space.xl }]}
       keyboardShouldPersistTaps="handled">
-      <View style={[styles.column, { maxWidth: maxWidth ?? (wide ? 1040 : 640) }]}>{children}</View>
+      <View style={[styles.column, { maxWidth: maxWidth ?? (wide ? 1040 : 640) }]}>
+        <Wordmark />
+        {children}
+      </View>
     </ScrollView>
   );
 }

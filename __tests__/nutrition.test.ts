@@ -1,4 +1,4 @@
-import { mealTypeForHour, recentDays, scaleItems, totalsForDay, totalsOf } from '../lib/nutrition';
+import { caloriesByMeal, mealTypeForHour, recentDays, scaleItems, totalsForDay, totalsOf } from '../lib/nutrition';
 import type { HistoryEntry } from '../lib/schema';
 
 const items = [
@@ -51,5 +51,25 @@ describe('recentDays / totalsForDay', () => {
   it('totals one day', () => {
     expect(totalsForDay(entries, '2026-12-12').calories).toBe(800);
     expect(totalsForDay(entries, '2026-12-01').calories).toBe(0);
+  });
+});
+
+describe('caloriesByMeal', () => {
+  const at = (h: number, total: number, mealType?: HistoryEntry['mealType']): HistoryEntry => ({
+    id: `${h}-${total}`,
+    createdAt: new Date(2026, 11, 12, h).toISOString(),
+    mealType,
+    items: [{ name: 'x', calories: total }],
+    totalCalories: total,
+  });
+
+  it('splits one day by meal type and counts untyped entries as other', () => {
+    const entries = [at(8, 300, 'breakfast'), at(13, 500, 'lunch'), at(14, 100, 'lunch'), at(20, 400), { ...at(9, 999, 'dinner'), createdAt: new Date(2026, 11, 11, 9).toISOString() }];
+    expect(caloriesByMeal(entries, '2026-12-12')).toEqual({ breakfast: 300, lunch: 600, dinner: 0, snack: 0, other: 400 });
+  });
+
+  it('is carried into recentDays', () => {
+    const d = recentDays([at(8, 300, 'breakfast')], new Date(2026, 11, 12, 12));
+    expect(d[6].meals.breakfast).toBe(300);
   });
 });

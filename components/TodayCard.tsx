@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Button from '@/components/Button';
 import Card from '@/components/Card';
+import DayDonut from '@/components/DayDonut';
 import MacroBar from '@/components/MacroBar';
-import ProgressRing from '@/components/ProgressRing';
-import { colors, radius, space, type } from '@/constants/theme';
-import { hasMacros, type Totals } from '@/lib/nutrition';
+import MealLegend from '@/components/MealLegend';
+import { colors, fonts, radius, space, type } from '@/constants/theme';
+import { hasMacros, type MealBreakdown, type Totals } from '@/lib/nutrition';
 import { MAX_GOAL, MIN_GOAL } from '@/lib/settings';
 
-type Props = { totals: Totals; goal: number; onGoalChange: (n: number) => void; compact?: boolean };
+type Props = { totals: Totals; meals: MealBreakdown; goal: number; onGoalChange: (n: number) => void; compact?: boolean };
 
-export default function TodayCard({ totals, goal, onGoalChange, compact }: Props) {
+export default function TodayCard({ totals, meals, goal, onGoalChange, compact }: Props) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(String(goal));
 
@@ -19,14 +20,24 @@ export default function TodayCard({ totals, goal, onGoalChange, compact }: Props
   const valid = Number.isFinite(parsed) && parsed >= MIN_GOAL && parsed <= MAX_GOAL;
 
   return (
-    <Card>
-      <Text style={type.label}>Today</Text>
+    <Card dark>
+      <Text style={styles.label}>Today</Text>
       <View style={[styles.top, !compact && styles.topStacked]}>
-        <ProgressRing value={totals.calories} goal={goal} size={compact ? 112 : 160} />
+        <DayDonut meals={meals} total={totals.calories} goal={goal} size={compact ? 120 : 176} onDark />
         <View style={[styles.summary, !compact && styles.summaryCentered]}>
-          <Text style={styles.left}>{left >= 0 ? `${left} kcal left` : `${-left} kcal over`}</Text>
-          <Text style={type.small}>Daily goal {goal} kcal</Text>
-          {!editing ? <Button label="Edit goal" variant="ghost" small onPress={() => { setDraft(String(goal)); setEditing(true); }} /> : null}
+          <Text style={styles.left}>{left >= 0 ? left : -left}</Text>
+          <Text style={styles.leftUnit}>{left >= 0 ? 'kcal left today' : 'kcal over today'}</Text>
+          {!editing ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Edit daily goal"
+              onPress={() => {
+                setDraft(String(goal));
+                setEditing(true);
+              }}>
+              <Text style={styles.link}>Goal {goal} kcal · Edit</Text>
+            </Pressable>
+          ) : null}
         </View>
       </View>
 
@@ -40,6 +51,7 @@ export default function TodayCard({ totals, goal, onGoalChange, compact }: Props
             accessibilityLabel="Daily calorie goal"
             style={[styles.input, !valid && styles.inputBad]}
             maxLength={4}
+            placeholderTextColor="#9C8A78"
           />
           <Button
             label="Save"
@@ -55,9 +67,12 @@ export default function TodayCard({ totals, goal, onGoalChange, compact }: Props
       ) : null}
       {editing && !valid ? <Text style={[type.small, styles.err]}>Enter a goal between {MIN_GOAL} and {MAX_GOAL}.</Text> : null}
 
+      <View style={styles.legend}>
+        <MealLegend meals={meals} onDark />
+      </View>
       {hasMacros(totals) ? (
         <View style={styles.macros}>
-          <MacroBar macros={totals} />
+          <MacroBar macros={totals} onDark />
         </View>
       ) : null}
     </Card>
@@ -65,14 +80,18 @@ export default function TodayCard({ totals, goal, onGoalChange, compact }: Props
 }
 
 const styles = StyleSheet.create({
+  label: { ...type.label, color: colors.turmeric },
   top: { flexDirection: 'row', alignItems: 'center', gap: space.lg, marginTop: space.md },
   topStacked: { flexDirection: 'column', alignItems: 'center', gap: space.md },
-  summary: { flex: 1, alignItems: 'flex-start', gap: 2 },
+  summary: { flex: 1, alignItems: 'flex-start' },
   summaryCentered: { alignItems: 'center', flex: 0 },
-  left: { fontSize: 20, fontWeight: '700', color: colors.text, letterSpacing: -0.3 },
+  left: { fontFamily: fonts.display, fontWeight: '400', fontSize: 38, lineHeight: 42, color: colors.cream, letterSpacing: -1 },
+  leftUnit: { fontSize: 13, color: '#CDBBA6', marginBottom: space.sm },
+  link: { fontSize: 13, fontWeight: '600', color: colors.turmeric, textDecorationLine: 'underline' },
   edit: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: space.md },
-  input: { flex: 1, minHeight: 38, borderWidth: 1, borderColor: colors.border, borderRadius: radius.control, paddingHorizontal: 12, fontSize: 15, color: colors.text, backgroundColor: colors.surface },
-  inputBad: { borderColor: colors.danger },
-  err: { color: colors.danger, marginTop: space.xs },
-  macros: { marginTop: space.lg },
+  input: { flex: 1, minHeight: 38, borderWidth: 1, borderColor: 'rgba(255,248,234,0.25)', borderRadius: radius.control, paddingHorizontal: 12, fontSize: 15, color: colors.cream, backgroundColor: colors.inkSoft },
+  inputBad: { borderColor: '#FF8A7A' },
+  err: { color: '#FF9B8D', marginTop: space.xs },
+  legend: { marginTop: space.lg },
+  macros: { marginTop: space.md },
 });

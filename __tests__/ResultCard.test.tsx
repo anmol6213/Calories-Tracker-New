@@ -32,6 +32,15 @@ describe('ResultCard', () => {
     expect(meal).toBe('dinner');
   });
 
+  it('lets the user correct the dish and sends the hint', () => {
+    const onRefine = jest.fn();
+    const { getByText, getByLabelText } = render(<ResultCard result={result} saved={false} onSave={jest.fn()} onReset={jest.fn()} onRefine={onRefine} />);
+    fireEvent.press(getByText('Not right? Tell me what it is'));
+    fireEvent.changeText(getByLabelText('What is this dish?'), '  sponge gourd bhaji ');
+    fireEvent.press(getByText('Re-analyze'));
+    expect(onRefine).toHaveBeenCalledWith('sponge gourd bhaji');
+  });
+
   it('disables saving once saved', () => {
     const onSave = jest.fn();
     const { getByText } = render(<ResultCard result={result} saved onSave={onSave} onReset={jest.fn()} />);

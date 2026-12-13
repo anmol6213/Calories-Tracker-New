@@ -46,7 +46,20 @@ export function totalsForDay(entries: HistoryEntry[], day: string): Totals {
   return totalsOf(entries.filter((e) => dayKey(e.createdAt) === day).flatMap((e) => e.items));
 }
 
-export type DayPoint = { day: string; label: string; total: number; isToday: boolean };
+export const MEAL_KEYS = ['breakfast', 'lunch', 'dinner', 'snack', 'other'] as const;
+export type MealKey = (typeof MEAL_KEYS)[number];
+export type MealBreakdown = Record<MealKey, number>;
+
+const emptyBreakdown = (): MealBreakdown => ({ breakfast: 0, lunch: 0, dinner: 0, snack: 0, other: 0 });
+
+/** Calories per meal type for one day. Entries saved before meal types existed count as "other". */
+export function caloriesByMeal(entries: HistoryEntry[], day: string): MealBreakdown {
+  const out = emptyBreakdown();
+  for (const e of entries) if (dayKey(e.createdAt) === day) out[e.mealType ?? 'other'] += e.totalCalories;
+  return out;
+}
+
+export type DayPoint = { day: string; label: string; total: number; isToday: boolean; meals: MealBreakdown };
 
 /** Last `days` calendar days ending today, oldest first, with zero-filled gaps. */
 export function recentDays(entries: HistoryEntry[], now: Date = new Date(), days = 7): DayPoint[] {
@@ -62,6 +75,7 @@ export function recentDays(entries: HistoryEntry[], now: Date = new Date(), days
       label: d.toLocaleDateString(undefined, { weekday: 'short' }).slice(0, 3),
       total: sums.get(key) ?? 0,
       isToday: i === 0,
+      meals: caloriesByMeal(entries, key),
     });
   }
   return out;

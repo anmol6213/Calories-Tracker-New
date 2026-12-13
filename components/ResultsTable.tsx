@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, space, type } from '@/constants/theme';
+import { colors, fonts, space, type } from '@/constants/theme';
 import type { FoodItem } from '@/lib/schema';
 
 type Props = { items: FoodItem[]; totalCalories: number; notes?: string };
@@ -46,8 +46,8 @@ const styles = StyleSheet.create({
   itemName: { ...type.body, fontWeight: '600' },
   macros: { fontSize: 12, color: colors.faint, marginTop: 2 },
   kcal: { ...type.body, fontVariant: ['tabular-nums'] },
-  total: { borderTopWidth: 2, borderTopColor: colors.text, marginTop: space.xs },
+  total: { borderTopWidth: 1.5, borderTopColor: colors.ink, marginTop: space.xs },
   totalLabel: { ...type.h2 },
-  totalValue: { ...type.h2, fontVariant: ['tabular-nums'] },
+  totalValue: { fontFamily: fonts.display, fontWeight: '400', fontSize: 20, color: colors.text, fontVariant: ['tabular-nums'] },
   notes: { marginTop: space.sm },
 });

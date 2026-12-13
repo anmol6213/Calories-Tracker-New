@@ -4,9 +4,12 @@ Take or upload a photo of a meal and get an approximate calorie estimate per ite
 
 ## Features
 - Photo to calories and macros (protein, carbs, fat) per item
-- Portion adjuster (½× to 2×) and meal type before saving
+- Portion adjuster (½× to 2×), meal type, and a "Not right? Tell me what it is" correction that re-analyzes the photo with your hint
 - Daily goal with progress ring, 7-day chart, history grouped by day
 - Responsive: sidebar on desktop, bottom tabs on phones; installable manifest
+
+## Design
+"Thali" concept: meals are drawn as katori bubbles on a steel plate (area = calories), the day is a donut split by meal type, warm cream/espresso palette with turmeric, cilantro, chili and beetroot accents. Headings use Fraunces (SIL OFL, self-hosted in `assets/fonts`, license in `assets/fonts/OFL-Fraunces.txt`).
 
 ## How it works
 1. The app resizes the photo to max 1024 px JPEG on the device (this also drops EXIF data).

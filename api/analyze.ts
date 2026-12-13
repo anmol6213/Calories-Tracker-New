@@ -1,4 +1,5 @@
 import { analysisResultSchema } from '../lib/schema';
+import { sanitizeHint } from '../lib/server/hint';
 import { validateImage } from '../lib/server/image';
 import { extractJson, normalizeResult } from '../lib/server/parse';
 import { buildMessages } from '../lib/server/prompt';
@@ -38,7 +39,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return fail(res, 405, 'method_not_allowed', 'Use POST.');
   }
 
-  const apiKey = process.env.OPENROUTER_API_KEY;
+  const apiKey = process.env.OPENROUTER_API_KEY?.trim().replace(/^Bearer\s+/i, '');
   if (!apiKey) {
     console.error('OPENROUTER_API_KEY is not set');
     return fail(res, 500, 'not_configured', 'Service is not configured.');
@@ -54,9 +55,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return fail(res, 415, 'bad_content_type', 'Content-Type must be application/json.');
   }
 
-  const body = req.body;
-  const image = validateImage(body && typeof body === 'object' ? (body as { image?: unknown }).image : undefined);
+  const body = (req.body && typeof req.body === 'object' ? req.body : {}) as { image?: unknown; hint?: unknown };
+  const image = validateImage(body.image);
   if (!image.ok) return fail(res, 400, 'bad_image', image.reason);
+  const hint = sanitizeHint(body.hint);
+  if (!hint.ok) return fail(res, 400, 'bad_hint', hint.reason);
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
@@ -76,7 +79,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         // Reasoning models spend part of this budget on thinking, so keep it generous.
         max_tokens: 4000,
         reasoning: { effort: 'low' },
-        messages: buildMessages(image.mime, image.data),
+        messages: buildMessages(image.mime, image.data, hint.hint),
       }),
     });
 

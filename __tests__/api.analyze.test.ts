@@ -95,6 +95,26 @@ describe('POST /api/analyze', () => {
     expect(res.statusCode).toBe(502);
   });
 
+  it('passes a cleaned hint to the model and rejects a non-text hint', async () => {
+    (global.fetch as jest.Mock).mockResolvedValue(modelReply('{"isFood":true,"items":[{"name":"Bhaji","calories":120}]}'));
+    const ok = makeRes();
+    await handler(req({ body: { image: jpeg, hint: '  sponge gourd "bhaji"  ' } }, freshIp()), ok);
+    expect(ok.statusCode).toBe(200);
+    const sent = JSON.parse((global.fetch as jest.Mock).mock.calls[0][1].body);
+    expect(JSON.stringify(sent.messages)).toContain('sponge gourd bhaji');
+
+    const bad = makeRes();
+    await handler(req({ body: { image: jpeg, hint: { x: 1 } } }, freshIp()), bad);
+    expect(bad.statusCode).toBe(400);
+  });
+
+  it('trims whitespace and a Bearer prefix from the key', async () => {
+    process.env.OPENROUTER_API_KEY = '  Bearer sk-or-v1-abc \n';
+    (global.fetch as jest.Mock).mockResolvedValue(modelReply('{"isFood":false,"items":[]}'));
+    await handler(req({}, freshIp()), makeRes());
+    expect((global.fetch as jest.Mock).mock.calls[0][1].headers.Authorization).toBe('Bearer sk-or-v1-abc');
+  });
+
   it('rate limits per IP', async () => {
     (global.fetch as jest.Mock).mockResolvedValue(modelReply('{"isFood":true,"items":[{"name":"Egg","calories":70}]}'));
     const ip = freshIp();
