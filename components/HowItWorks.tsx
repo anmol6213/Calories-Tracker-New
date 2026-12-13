@@ -53,6 +53,6 @@ const styles = StyleSheet.create({
   tileTitle: { fontSize: 19, fontWeight: '800', color: colors.text },
   hot: { backgroundColor: colors.accent, borderColor: colors.accent, gap: space.md, justifyContent: 'center' },
   step: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  stepN: { width: 30, height: 30, borderRadius: 15, overflow: 'hidden', textAlign: 'center', lineHeight: 30, fontSize: 14, fontWeight: '800', color: '#FFFFFF', backgroundColor: 'rgba(255,255,255,0.22)' },
-  stepT: { flex: 1, fontFamily: fonts.display, fontWeight: '800', fontSize: 22, lineHeight: 28, color: '#FFFFFF', letterSpacing: -0.5 },
+  stepN: { width: 30, height: 30, borderRadius: 15, overflow: 'hidden', textAlign: 'center', lineHeight: 30, fontSize: 14, fontWeight: '800', color: colors.text, backgroundColor: 'rgba(27,27,27,0.12)' },
+  stepT: { flex: 1, fontFamily: fonts.display, fontWeight: '800', fontSize: 22, lineHeight: 28, color: colors.text, letterSpacing: -0.5 },
 });

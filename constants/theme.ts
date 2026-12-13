@@ -1,23 +1,23 @@
 import { Platform, type TextStyle, type ViewStyle } from 'react-native';
 
 export const colors = {
-  bg: '#F5EFE2',
-  card: '#FFFCF4',
-  surface: '#EBE3D2',
-  border: '#DDD2BC',
-  text: '#16130E',
-  muted: '#62594B',
-  faint: '#9A8F7C',
-  ink: '#0F3D2E',
-  inkSoft: '#17513E',
+  bg: '#FFFCF8',
+  card: '#FFF6EA',
+  surface: '#FFE9D2',
+  border: '#F4E3CE',
+  text: '#1B1B1B',
+  muted: '#7A5C3E',
+  faint: '#B59B82',
+  ink: '#1B1B1B',
+  inkSoft: '#333333',
   cream: '#FFF8EA',
-  accent: '#DA4120',
+  accent: '#FF7A1A',
   mirchi: '#E5432D',
-  accentDark: '#B8330F',
-  accentSoft: '#FBE1D8',
-  accentText: '#FFFFFF',
-  turmeric: '#FFD25A',
-  cilantro: '#2E8B57',
+  accentDark: '#A8470A',
+  accentSoft: '#FFE3CC',
+  accentText: '#1B1B1B',
+  turmeric: '#FFC24D',
+  cilantro: '#4FAE63',
   beet: '#8A3366',
   sand: '#B9AA98',
   danger: '#B42318',
@@ -48,7 +48,7 @@ export const fonts = {
 };
 
 export const shadow: ViewStyle = Platform.select({
-  web: { boxShadow: '0 1px 0 rgba(22,19,14,0.05), 0 6px 18px rgba(22,19,14,0.06)' } as ViewStyle,
+  web: { boxShadow: '0 1px 0 rgba(122,92,62,0.06)' } as ViewStyle,
   default: { shadowColor: '#2A1A14', shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
 })!;
 

@@ -20,7 +20,7 @@
       "package": "com.anmol6213.caloriestracker",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#F5EFE2"
+        "backgroundColor": "#FFFCF8"
       },
       "permissions": [
         "android.permission.CAMERA"
@@ -39,7 +39,7 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#F5EFE2"
+          "backgroundColor": "#FFFCF8"
         }
       ],
       [

@@ -25,38 +25,38 @@ function Sticker() {
   );
 }
 
-function Chip({ pos, dot, text, hot }: { pos: ViewStyle; dot?: string; text: string; hot?: boolean }) {
+function Chip({ pos, text, bg, fg }: { pos: ViewStyle; text: string; bg: string; fg: string }) {
   return (
-    <Float period={2100 + text.length * 70} amp={5} style={[styles.chip, hot && styles.chipHot, pos]}>
-      {dot ? <View style={[styles.dot, { backgroundColor: dot }]} /> : null}
-      <Text style={[styles.chipText, hot && { color: '#FFFFFF' }]}>{text}</Text>
+    <Float period={2100 + text.length * 70} amp={5} style={[styles.chip, { backgroundColor: bg }, pos]}>
+      <Text style={[styles.chipText, { color: fg }]}>{text}</Text>
     </Float>
   );
 }
 
-/** Arch-framed photo, a round cut-out, a sticker and flat example chips. Decorative only. */
+/** Round food photos with pastel chips and a sticker. Decorative only. */
 export default function FoodCollage() {
   return (
     <View style={styles.wrap} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <Image source={{ uri: px(1640777, 900) }} resizeMode="cover" accessible={false} style={styles.arch} />
-      <Image source={{ uri: px(3794378, 500) }} resizeMode="cover" accessible={false} style={styles.round} />
+      <Image source={{ uri: px(1640777, 900) }} resizeMode="cover" accessible={false} style={[styles.round, styles.main]} />
+      <Image source={{ uri: px(3794378, 500) }} resizeMode="cover" accessible={false} style={[styles.round, styles.second]} />
+      <Image source={{ uri: px(4828250, 400) }} resizeMode="cover" accessible={false} style={[styles.round, styles.third]} />
       <Sticker />
-      <Chip pos={{ top: '44%', right: '-2%' }} dot={colors.protein} text="Protein 38 g" />
-      <Chip pos={{ top: '57%', right: '5%' }} dot={colors.carbs} text="Carbs 54 g" />
-      <Chip pos={{ top: '70%', right: '-3%' }} dot={colors.fat} text="Fat 22 g" />
-      <Chip pos={{ bottom: '2%', left: '30%' }} text="Example · 520 kcal" hot />
+      <Chip pos={{ top: '24%', left: '-4%' }} text="Protein 38 g" bg="#E6F7EC" fg="#14653A" />
+      <Chip pos={{ top: '36%', right: '-3%' }} text="Carbs 54 g" bg="#E6F0FF" fg="#1B4F9C" />
+      <Chip pos={{ bottom: '22%', left: '26%' }} text="Fat 22 g" bg="#FFF3D1" fg="#7A5500" />
+      <Chip pos={{ bottom: '0%', right: '8%' }} text="Example · 520 kcal" bg="#1B1B1B" fg="#FFFFFF" />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   wrap: { width: '100%', aspectRatio: 1, maxWidth: 480, alignSelf: 'center' },
-  arch: { position: 'absolute', left: '8%', top: 0, width: '72%', height: '100%', borderTopLeftRadius: 999, borderTopRightRadius: 999, borderBottomLeftRadius: 28, borderBottomRightRadius: 28, backgroundColor: colors.inkSoft },
-  round: { position: 'absolute', left: 0, bottom: '6%', width: '34%', aspectRatio: 1, borderRadius: 999, borderWidth: 6, borderColor: colors.ink, backgroundColor: colors.inkSoft },
-  sticker: { position: 'absolute', right: '2%', top: '4%', width: 124, height: 124, borderRadius: 62, backgroundColor: colors.turmeric, alignItems: 'center', justifyContent: 'center' },
-  stickerText: { fontFamily: fonts.display, fontWeight: '800', fontSize: 14, lineHeight: 18, letterSpacing: 0.5, color: colors.text },
-  chip: { position: 'absolute', flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.card, paddingHorizontal: 14, paddingVertical: 9, borderRadius: 999 },
-  chipHot: { backgroundColor: colors.accent },
-  chipText: { fontSize: 14, fontWeight: '700', color: colors.text },
-  dot: { width: 10, height: 10, borderRadius: 5 },
+  round: { position: 'absolute', aspectRatio: 1, borderRadius: 999, backgroundColor: colors.surface },
+  main: { left: '4%', top: '6%', width: '70%', borderWidth: 8, borderColor: colors.accent },
+  second: { right: 0, top: '48%', width: '38%', borderWidth: 6, borderColor: colors.turmeric },
+  third: { left: 0, bottom: '2%', width: '28%', borderWidth: 6, borderColor: '#7BCB8A' },
+  sticker: { position: 'absolute', right: '2%', top: '0%', width: 124, height: 124, borderRadius: 62, backgroundColor: '#7BCB8A', alignItems: 'center', justifyContent: 'center' },
+  stickerText: { fontFamily: fonts.display, fontWeight: '800', fontSize: 14, lineHeight: 18, letterSpacing: 0.5, color: '#0B3D1F' },
+  chip: { position: 'absolute', paddingHorizontal: 14, paddingVertical: 9, borderRadius: 999 },
+  chipText: { fontSize: 14, fontWeight: '700' },
 });

@@ -297,16 +297,16 @@ export default function ScanScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { flexDirection: 'row', alignItems: 'center', gap: space.xxl, marginBottom: space.lg, padding: 56, backgroundColor: colors.ink, borderRadius: 44 },
+  hero: { flexDirection: 'row', alignItems: 'center', gap: space.xxl, marginBottom: space.lg, padding: 56, backgroundColor: '#FFEBD3', borderRadius: 44 },
   heroText: { flex: 1.15 },
   heroArt: { flex: 1, paddingHorizontal: space.lg },
-  heroTitle: { marginTop: space.md, marginBottom: space.md, color: colors.cream },
-  heroLead: { fontSize: 18, lineHeight: 28, color: 'rgba(255,246,224,0.8)', maxWidth: 520 },
+  heroTitle: { marginTop: space.md, marginBottom: space.md, color: colors.text },
+  heroLead: { fontSize: 18, lineHeight: 28, color: colors.muted, maxWidth: 520 },
   heroCta: { marginTop: space.xl, width: 250 },
-  mark: { color: colors.turmeric },
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', backgroundColor: 'rgba(255,246,224,0.12)', borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
-  pillDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.turmeric },
-  pillText: { fontSize: 13, fontWeight: '700', color: colors.cream },
+  mark: { color: '#E8590C' },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', backgroundColor: '#FFFFFF', borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
+  pillDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent },
+  pillText: { fontSize: 13, fontWeight: '700', color: colors.text },
   eyebrow: { marginBottom: space.xs },
   mealDot: { width: 10, height: 10, borderRadius: 5 },
   diaryEmpty: { marginTop: space.sm },

@@ -20,10 +20,10 @@ export default function TodayCard({ totals, meals, goal, onGoalChange, compact }
   const valid = Number.isFinite(parsed) && parsed >= MIN_GOAL && parsed <= MAX_GOAL;
 
   return (
-    <Card dark>
+    <Card>
       <Text style={styles.label}>Today</Text>
       <View style={[styles.top, !compact && styles.topStacked]}>
-        <DayDonut meals={meals} total={totals.calories} goal={goal} size={compact ? 120 : 176} onDark />
+        <DayDonut meals={meals} total={totals.calories} goal={goal} size={compact ? 120 : 176} />
         <View style={[styles.summary, !compact && styles.summaryCentered]}>
           <Text style={styles.left}>{left >= 0 ? left : -left}</Text>
           <Text style={styles.leftUnit}>{left >= 0 ? 'kcal left today' : 'kcal over today'}</Text>
@@ -51,7 +51,7 @@ export default function TodayCard({ totals, meals, goal, onGoalChange, compact }
             accessibilityLabel="Daily calorie goal"
             style={[styles.input, !valid && styles.inputBad]}
             maxLength={4}
-            placeholderTextColor="#9C8A78"
+            placeholderTextColor={colors.faint}
           />
           <Button
             label="Save"
@@ -68,11 +68,11 @@ export default function TodayCard({ totals, meals, goal, onGoalChange, compact }
       {editing && !valid ? <Text style={[type.small, styles.err]}>Enter a goal between {MIN_GOAL} and {MAX_GOAL}.</Text> : null}
 
       <View style={styles.legend}>
-        <MealLegend meals={meals} onDark />
+        <MealLegend meals={meals} />
       </View>
       {hasMacros(totals) ? (
         <View style={styles.macros}>
-          <MacroBar macros={totals} onDark />
+          <MacroBar macros={totals} />
         </View>
       ) : null}
     </Card>
@@ -80,18 +80,18 @@ export default function TodayCard({ totals, meals, goal, onGoalChange, compact }
 }
 
 const styles = StyleSheet.create({
-  label: { ...type.label, color: colors.turmeric },
+  label: { ...type.label, color: colors.accentDark },
   top: { flexDirection: 'row', alignItems: 'center', gap: space.lg, marginTop: space.md },
   topStacked: { flexDirection: 'column', alignItems: 'center', gap: space.md },
   summary: { flex: 1, alignItems: 'flex-start' },
   summaryCentered: { alignItems: 'center', flex: 0 },
-  left: { fontFamily: fonts.display, fontWeight: '400', fontSize: 38, lineHeight: 42, color: colors.cream, letterSpacing: -1 },
-  leftUnit: { fontSize: 13, color: '#CDBBA6', marginBottom: space.sm },
-  link: { fontSize: 13, fontWeight: '600', color: colors.turmeric, textDecorationLine: 'underline' },
+  left: { fontFamily: fonts.display, fontWeight: '800', fontSize: 38, lineHeight: 42, color: colors.text, letterSpacing: -1 },
+  leftUnit: { fontSize: 13, color: colors.muted, marginBottom: space.sm },
+  link: { fontSize: 13, fontWeight: '600', color: colors.accentDark, textDecorationLine: 'underline' },
   edit: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: space.md },
-  input: { flex: 1, minHeight: 38, borderWidth: 1, borderColor: 'rgba(255,248,234,0.25)', borderRadius: radius.control, paddingHorizontal: 12, fontSize: 15, color: colors.cream, backgroundColor: colors.inkSoft },
-  inputBad: { borderColor: '#FF8A7A' },
-  err: { color: '#FF9B8D', marginTop: space.xs },
+  input: { flex: 1, minHeight: 38, borderWidth: 1, borderColor: colors.border, borderRadius: radius.control, paddingHorizontal: 12, fontSize: 15, color: colors.text, backgroundColor: colors.bg },
+  inputBad: { borderColor: colors.danger },
+  err: { color: colors.danger, marginTop: space.xs },
   legend: { marginTop: space.lg },
   macros: { marginTop: space.md },
 });
