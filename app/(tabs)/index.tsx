@@ -7,19 +7,31 @@ import Button from '@/components/Button';
 import Card from '@/components/Card';
 import EmptyPlate from '@/components/EmptyPlate';
 import { ResultSkeleton } from '@/components/Motion';
+import HowItWorks from '@/components/HowItWorks';
+import LoadingNote from '@/components/LoadingNote';
+import QuickAdd from '@/components/QuickAdd';
+import { Reveal } from '@/components/Anim';
 import ResultCard from '@/components/ResultCard';
 import Screen, { useIsWide } from '@/components/Screen';
 import FoodCollage from '@/components/FoodCollage';
 import TodayCard from '@/components/TodayCard';
 import { MEAL_COLOR, colors, radius, space, type } from '@/constants/theme';
 import { addEntry, dayKey, loadHistory } from '@/lib/history';
-import { MEAL_LABEL, caloriesByMeal, totalsForDay } from '@/lib/nutrition';
+import { MEAL_LABEL, caloriesByMeal, mealTypeForHour, totalsForDay } from '@/lib/nutrition';
 import type { AnalysisResult, FoodItem, HistoryEntry, MealType } from '@/lib/schema';
 import { DEFAULT_GOAL, loadGoal, saveGoal } from '@/lib/settings';
 import { analyzeImage } from '@/services/analyze';
 import { prepareImage } from '@/services/image';
 
 type Phase = 'idle' | 'loading' | 'done' | 'error';
+
+function friendly(e: unknown): string {
+  const m = e instanceof Error ? e.message : '';
+  if (/failed to fetch|network|load failed/i.test(m)) return 'Can’t reach the server. Check your connection and try again.';
+  if (/\(429\)|too many|rate/i.test(m)) return 'You’re scanning fast! Give it a minute, then try again.';
+  if (/\(5\d\d\)/.test(m)) return 'The scanner is having a moment. Please try again shortly.';
+  return m || 'Something went wrong. Please try again.';
+}
 
 function greeting() {
   const h = new Date().getHours();
@@ -54,12 +66,17 @@ export default function ScanScreen() {
     setError(null);
     setSaved(false);
     setPhase('loading');
+    if (Platform.OS === 'web' && typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setError('You’re offline. Reconnect and try again, or add the meal by hand in Quick add.');
+      setPhase('error');
+      return;
+    }
     try {
       setResult(await analyzeImage(base64, fetch, undefined, hint));
       setResultVersion((v) => v + 1);
       setPhase('done');
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Something went wrong.');
+      setError(friendly(e));
       setPhase('error');
     }
   };
@@ -79,6 +96,11 @@ export default function ScanScreen() {
       if (picked.canceled || !picked.assets?.[0]) return;
 
       const asset = picked.assets[0];
+      if (asset.mimeType && !asset.mimeType.startsWith('image/')) {
+        setError('Please choose a photo (JPG, PNG or WebP).');
+        setPhase('error');
+        return;
+      }
       setPreview(asset.uri);
       setResult(null);
       setError(null);
@@ -88,7 +110,7 @@ export default function ScanScreen() {
       lastImage.current = await prepareImage(asset.uri, asset.width);
       await analyze(lastImage.current);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Something went wrong.');
+      setError(friendly(e));
       setPhase('error');
     }
   };
@@ -142,6 +164,7 @@ export default function ScanScreen() {
       {busy ? (
         <Card>
           <ResultSkeleton />
+          <LoadingNote />
         </Card>
       ) : null}
 
@@ -172,6 +195,16 @@ export default function ScanScreen() {
     </View>
   );
 
+  const relog = async (e: HistoryEntry) => {
+    await addEntry(e.items, e.totalCalories, new Date(), e.mealType);
+    refresh();
+  };
+  const addManual = async (name: string, kcal: number) => {
+    await addEntry([{ name, calories: kcal }], kcal, new Date(), mealTypeForHour(new Date().getHours()));
+    refresh();
+  };
+  const quick = <QuickAdd entries={entries} onAdd={addManual} onRelog={relog} />;
+
   const diary = (
     <Card>
       <Text style={type.label}>Today's diary</Text>
@@ -198,7 +231,7 @@ export default function ScanScreen() {
 
   const hero = wide ? (
     <View style={styles.hero}>
-      <View style={styles.heroText}>
+      <Reveal style={styles.heroText}>
         <View style={styles.pill}>
           <View style={styles.pillDot} />
           <Text style={styles.pillText}>AI photo calorie counter</Text>
@@ -212,10 +245,10 @@ export default function ScanScreen() {
         <View style={styles.heroCta}>
           <Button label="Scan a meal" onPress={() => run('library')} disabled={busy} />
         </View>
-      </View>
-      <View style={styles.heroArt}>
+      </Reveal>
+      <Reveal delay={160} style={styles.heroArt}>
         <FoodCollage />
-      </View>
+      </Reveal>
     </View>
   ) : (
     <>
@@ -242,6 +275,7 @@ export default function ScanScreen() {
           <View style={styles.side}>
               {sideColumn}
               {diary}
+          {quick}
             </View>
         </View>
       ) : (
@@ -249,8 +283,11 @@ export default function ScanScreen() {
           {sideColumn}
           {scanColumn}
           {diary}
+          {quick}
         </View>
       )}
+
+      <HowItWorks />
 
       <Text style={[type.small, styles.disclaimer]}>Estimates are approximate and not medical or dietary advice.</Text>
     </Screen>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Image, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Float } from '@/components/Anim';
 import { colors } from '@/constants/theme';
 
 // Free-to-use photos from Pexels (https://www.pexels.com/license/).
@@ -11,10 +12,10 @@ function Photo({ id, w, style }: { id: number; w: number; style: ViewStyle }) {
 
 function Chip({ pos, dot, text, dark }: { pos: ViewStyle; dot?: string; text: string; dark?: boolean }) {
   return (
-    <View style={[styles.chip, dark && styles.chipDark, pos]}>
+    <Float period={2100 + text.length * 70} amp={dark ? 4 : 7} style={[styles.chip, dark && styles.chipDark, pos]}>
       {dot ? <View style={[styles.dot, { backgroundColor: dot }]} /> : null}
       <Text style={[styles.chipText, dark && { color: colors.cream }]}>{text}</Text>
-    </View>
+    </Float>
   );
 }
 
