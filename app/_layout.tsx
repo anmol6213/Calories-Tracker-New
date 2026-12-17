@@ -1,6 +1,7 @@
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import Sparks from '@/components/Sparks';
 
 export default function RootLayout() {
   // Not gated on purpose: text renders immediately in the fallback serif and swaps when the font arrives.
@@ -11,7 +12,9 @@ export default function RootLayout() {
   return (
     <>
       <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false }} />
+      <Sparks>
+        <Stack screenOptions={{ headerShown: false }} />
+      </Sparks>
     </>
   );
 }

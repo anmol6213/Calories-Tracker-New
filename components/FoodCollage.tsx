@@ -1,40 +1,15 @@
-import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, Image, Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
-import { Float } from '@/components/Anim';
-import { colors, fonts } from '@/constants/theme';
+import React from 'react';
+import { Image, Platform, StyleSheet, View } from 'react-native';
+import { Chip, Sticker } from '@/components/FoodBits';
+import FoodCollageWeb from '@/components/FoodCollageWeb';
+import { colors } from '@/constants/theme';
 
 // Free-to-use photos from Pexels (https://www.pexels.com/license/).
 const px = (id: number, w: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
-const native = Platform.OS !== 'web';
 
-/** Flat round sticker that wobbles slowly. */
-function Sticker() {
-  const v = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    const t = { duration: 2600, easing: Easing.inOut(Easing.sin), useNativeDriver: native };
-    const loop = Animated.loop(Animated.sequence([Animated.timing(v, { toValue: 1, ...t }), Animated.timing(v, { toValue: 0, ...t })]));
-    loop.start();
-    return () => loop.stop();
-  }, [v]);
-  const rotate = v.interpolate({ inputRange: [0, 1], outputRange: ['-14deg', '-4deg'] });
-  return (
-    <Animated.View style={[styles.sticker, { transform: [{ rotate }] }]}>
-      <Text style={styles.stickerText}>PHOTO IN.</Text>
-      <Text style={styles.stickerText}>CALORIES OUT.</Text>
-    </Animated.View>
-  );
-}
-
-function Chip({ pos, text, bg, fg }: { pos: ViewStyle; text: string; bg: string; fg: string }) {
-  return (
-    <Float period={2100 + text.length * 70} amp={5} style={[styles.chip, { backgroundColor: bg }, pos]}>
-      <Text style={[styles.chipText, { color: fg }]}>{text}</Text>
-    </Float>
-  );
-}
-
-/** Round food photos with pastel chips and a sticker. Decorative only. */
+/** Web gets the springy BounceCards fan; phones get three round photos. */
 export default function FoodCollage() {
+  if (Platform.OS === 'web') return <FoodCollageWeb />;
   return (
     <View style={styles.wrap} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Image source={{ uri: px(1640777, 900) }} resizeMode="cover" accessible={false} style={[styles.round, styles.main]} />
@@ -55,8 +30,4 @@ const styles = StyleSheet.create({
   main: { left: '4%', top: '6%', width: '70%', borderWidth: 8, borderColor: colors.accent },
   second: { right: 0, top: '48%', width: '38%', borderWidth: 6, borderColor: colors.turmeric },
   third: { left: 0, bottom: '2%', width: '28%', borderWidth: 6, borderColor: '#7BCB8A' },
-  sticker: { position: 'absolute', right: '2%', top: '0%', width: 124, height: 124, borderRadius: 62, backgroundColor: '#7BCB8A', alignItems: 'center', justifyContent: 'center' },
-  stickerText: { fontFamily: fonts.display, fontWeight: '800', fontSize: 14, lineHeight: 18, letterSpacing: 0.5, color: '#0B3D1F' },
-  chip: { position: 'absolute', paddingHorizontal: 14, paddingVertical: 9, borderRadius: 999 },
-  chipText: { fontSize: 14, fontWeight: '700' },
 });
