@@ -199,7 +199,7 @@ export default function ScanScreen() {
       {phase === 'done' && result ? (
         result.isFood ? (
           <View ref={resultRef}>
-            <ResultCard key={resultVersion} result={result} saved={saved} onSave={save} onReset={reset} onRefine={refine} />
+            <ResultCard key={resultVersion} result={result} saved={saved} onSave={save} onReset={reset} onRefine={refine} goal={goal} />
           </View>
         ) : (
           <View style={styles.error}>
@@ -302,8 +302,8 @@ export default function ScanScreen() {
         </View>
       ) : (
         <View style={styles.stack}>
-          <ScrollReveal delay={80}>{sideColumn}</ScrollReveal>
           <ScrollReveal>{scanColumn}</ScrollReveal>
+          <ScrollReveal delay={80}>{sideColumn}</ScrollReveal>
           <ScrollReveal delay={140}>{diary}</ScrollReveal>
           <ScrollReveal delay={200}>{quick}</ScrollReveal>
         </View>

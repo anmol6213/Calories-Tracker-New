@@ -69,7 +69,7 @@ export default function QuickAdd({ entries, onAdd, onRelog }: Props) {
         </View>
       ) : null}
       <View style={styles.row}>
-        <TextInput value={name} onChangeText={setName} placeholder="Food, e.g. Banana" placeholderTextColor={colors.faint} maxLength={80} style={[styles.input, { flex: 1 }]} accessibilityLabel="Food name" />
+        <TextInput value={name} onChangeText={setName} placeholder="Food, e.g. Banana" placeholderTextColor={colors.faint} maxLength={80} style={[styles.input, { flex: 1, minWidth: 140 }]} accessibilityLabel="Food name" />
         <TextInput value={kcal} onChangeText={setKcal} placeholder="kcal" placeholderTextColor={colors.faint} keyboardType="numeric" maxLength={4} style={[styles.input, { width: 84 }]} accessibilityLabel="Calories" />
         <Button label="Add" small onPress={submit} />
       </View>
@@ -86,6 +86,6 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: space.sm },
   chip: { maxWidth: '100%', backgroundColor: colors.accentSoft, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 7 },
   chipText: { fontFamily: fonts.body, fontSize: 13, fontWeight: '600', color: colors.accentDark },
-  row: { flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: space.md },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginTop: space.md },
   input: { minHeight: 38, borderWidth: 1, borderColor: colors.border, borderRadius: radius.control, paddingHorizontal: 12, fontFamily: fonts.body, fontSize: 15, color: colors.text, backgroundColor: colors.bg },
 });

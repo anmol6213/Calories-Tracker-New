@@ -4,11 +4,12 @@ import Button from '@/components/Button';
 import Card from '@/components/Card';
 import MacroBar from '@/components/MacroBar';
 import { FadeIn } from '@/components/Motion';
-import Plate from '@/components/Plate';
+import ResultHero from '@/components/ResultHero';
 import ResultsTable from '@/components/ResultsTable';
 import Segmented from '@/components/Segmented';
 import { colors, fonts, radius, space, type } from '@/constants/theme';
 import { MEAL_LABEL, mealTypeForHour, scaleItems, totalsOf } from '@/lib/nutrition';
+import { DEFAULT_GOAL } from '@/lib/settings';
 import { MEAL_TYPES, type AnalysisResult, type FoodItem, type MealType } from '@/lib/schema';
 
 const PORTION_OPTIONS = [
@@ -27,9 +28,10 @@ type Props = {
   onSave: (items: FoodItem[], total: number, meal: MealType) => void;
   onReset: () => void;
   onRefine?: (hint: string) => void;
+  goal?: number;
 };
 
-export default function ResultCard({ result, saved, onSave, onReset, onRefine }: Props) {
+export default function ResultCard({ result, saved, onSave, onReset, onRefine, goal = DEFAULT_GOAL }: Props) {
   const [portion, setPortion] = useState<number>(1);
   const [meal, setMeal] = useState<MealType>(() => mealTypeForHour(new Date().getHours()));
   const [fixing, setFixing] = useState(false);
@@ -42,11 +44,7 @@ export default function ResultCard({ result, saved, onSave, onReset, onRefine }:
     <FadeIn>
       <Card>
         <Text style={type.label}>Your plate</Text>
-        <Plate items={items} />
-        <View style={styles.totalRow}>
-          <Text style={styles.total}>{totals.calories}</Text>
-          <Text style={styles.totalUnit}>kcal</Text>
-        </View>
+        <ResultHero kcal={totals.calories} goal={goal} />
 
         <ResultsTable items={items} totalCalories={totals.calories} notes={result.notes} />
         <View style={styles.block}>
