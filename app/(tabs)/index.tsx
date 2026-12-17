@@ -1,7 +1,7 @@
 import * as ImagePicker from 'expo-image-picker';
 import { useFocusEffect } from 'expo-router';
 import Head from 'expo-router/head';
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Image, Platform, StyleSheet, Text, View } from 'react-native';
 import Button from '@/components/Button';
 import Card from '@/components/Card';
@@ -13,11 +13,13 @@ import LoadingNote from '@/components/LoadingNote';
 import QuickAdd from '@/components/QuickAdd';
 import { Reveal, ScrollReveal } from '@/components/Anim';
 import ResultCard from '@/components/ResultCard';
+import ResultPill from '@/components/ResultPill';
 import Screen, { useIsWide } from '@/components/Screen';
 import FoodCollage from '@/components/FoodCollage';
 import TodayCard from '@/components/TodayCard';
 import { MEAL_COLOR, colors, radius, space, type } from '@/constants/theme';
 import { addEntry, dayKey, loadHistory } from '@/lib/history';
+import { deviceLanguage } from '@/lib/locale';
 import { MEAL_LABEL, caloriesByMeal, mealTypeForHour, totalsForDay } from '@/lib/nutrition';
 import type { AnalysisResult, FoodItem, HistoryEntry, MealType } from '@/lib/schema';
 import { DEFAULT_GOAL, loadGoal, saveGoal } from '@/lib/settings';
@@ -45,6 +47,9 @@ export default function ScanScreen() {
   const [entries, setEntries] = useState<HistoryEntry[]>([]);
   const [goal, setGoal] = useState(DEFAULT_GOAL);
   const lastImage = useRef<string | null>(null);
+  const scanRef = useRef<View>(null);
+  const resultRef = useRef<View>(null);
+  const [resultInView, setResultInView] = useState(true);
 
   const refresh = useCallback(() => {
     loadHistory().then(setEntries);
@@ -58,6 +63,24 @@ export default function ScanScreen() {
   const todayEntries = entries.filter((e) => dayKey(e.createdAt) === todayKey);
   const busy = phase === 'loading';
 
+  // Bring the scan area, and then the result, into view so nobody has to hunt for it.
+  const scrollTo = useCallback((ref: React.RefObject<View>) => {
+    if (Platform.OS !== 'web') return;
+    setTimeout(() => (ref.current as unknown as HTMLElement | null)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }), 80);
+  }, []);
+  useEffect(() => {
+    if (phase === 'loading' || phase === 'error') scrollTo(scanRef);
+    if (phase === 'done') scrollTo(resultRef.current ? resultRef : scanRef);
+  }, [phase, scrollTo]);
+  useEffect(() => {
+    if (Platform.OS !== 'web' || phase !== 'done') return;
+    const el = resultRef.current as unknown as Element | null;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => setResultInView(!!e?.isIntersecting), { threshold: 0.05 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [phase, resultVersion]);
+
   const analyze = async (base64: string, hint?: string) => {
     setError(null);
     setSaved(false);
@@ -68,7 +91,7 @@ export default function ScanScreen() {
       return;
     }
     try {
-      setResult(await analyzeImage(base64, fetch, undefined, hint));
+      setResult(await analyzeImage(base64, fetch, undefined, hint, deviceLanguage()));
       setResultVersion((v) => v + 1);
       setPhase('done');
     } catch (e) {
@@ -134,7 +157,7 @@ export default function ScanScreen() {
   const changeGoal = async (n: number) => setGoal(await saveGoal(n));
 
   const scanColumn = (
-    <View style={styles.stack}>
+    <View ref={scanRef} style={styles.stack}>
       <Card>
         {preview ? (
           <Image source={{ uri: preview }} style={styles.preview} accessibilityLabel="Selected meal photo" />
@@ -175,7 +198,9 @@ export default function ScanScreen() {
 
       {phase === 'done' && result ? (
         result.isFood ? (
-          <ResultCard key={resultVersion} result={result} saved={saved} onSave={save} onReset={reset} onRefine={refine} />
+          <View ref={resultRef}>
+            <ResultCard key={resultVersion} result={result} saved={saved} onSave={save} onReset={reset} onRefine={refine} />
+          </View>
         ) : (
           <View style={styles.error}>
             <Text style={styles.errorText}>No food was detected in this photo. Try a closer, well-lit shot.</Text>
@@ -283,6 +308,15 @@ export default function ScanScreen() {
           <ScrollReveal delay={200}>{quick}</ScrollReveal>
         </View>
       )}
+
+      {Platform.OS === 'web' && phase === 'done' && result?.isFood && !resultInView ? (
+        <ResultPill
+          title={result.items[0]?.name ?? 'Your meal'}
+          kcal={result.items.reduce((s, i) => s + i.calories, 0)}
+          bottom={wide ? 28 : 88}
+          onPress={() => scrollTo(resultRef)}
+        />
+      ) : null}
 
       <HowItWorks />
 

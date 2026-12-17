@@ -1,5 +1,6 @@
 import { analysisResultSchema } from '../lib/schema';
 import { sanitizeHint } from '../lib/server/hint';
+import { sanitizeLang } from '../lib/server/lang';
 import { validateImage } from '../lib/server/image';
 import { extractJson, normalizeResult } from '../lib/server/parse';
 import { buildMessages } from '../lib/server/prompt';
@@ -55,11 +56,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return fail(res, 415, 'bad_content_type', 'Content-Type must be application/json.');
   }
 
-  const body = (req.body && typeof req.body === 'object' ? req.body : {}) as { image?: unknown; hint?: unknown };
+  const body = (req.body && typeof req.body === 'object' ? req.body : {}) as { image?: unknown; hint?: unknown; lang?: unknown };
   const image = validateImage(body.image);
   if (!image.ok) return fail(res, 400, 'bad_image', image.reason);
   const hint = sanitizeHint(body.hint);
   if (!hint.ok) return fail(res, 400, 'bad_hint', hint.reason);
+  const lang = sanitizeLang(body.lang);
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
@@ -79,7 +81,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         // Reasoning models spend part of this budget on thinking, so keep it generous.
         max_tokens: 4000,
         reasoning: { effort: 'low' },
-        messages: buildMessages(image.mime, image.data, hint.hint),
+        messages: buildMessages(image.mime, image.data, hint.hint, lang),
       }),
     });
 

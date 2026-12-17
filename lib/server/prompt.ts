@@ -10,10 +10,21 @@ export const SYSTEM_PROMPT = [
   '"notes" is at most one short sentence about uncertainty. Do not include a total.',
 ].join(' ');
 
-export function buildMessages(mime: string, base64: string, hint?: string) {
-  const text = hint
+function languageName(tag: string): string {
+  try {
+    return new Intl.DisplayNames(['en'], { type: 'language' }).of(tag) ?? tag;
+  } catch {
+    return tag;
+  }
+}
+
+export function buildMessages(mime: string, base64: string, hint?: string, lang?: string) {
+  const base = hint
     ? `Estimate the calories for each food item in this photo. The person says the dish is: "${hint}". Use that to name the food, but still judge the portion from the photo.`
     : 'Estimate the calories for each food item in this photo.';
+  const text = lang
+    ? `${base} Write the item names, portions and notes in ${languageName(lang)}. If a dish has a well-known local name, put it in brackets after the translated name. This overrides the naming rule above.`
+    : base;
   return [
     { role: 'system', content: SYSTEM_PROMPT },
     {

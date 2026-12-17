@@ -16,6 +16,7 @@ export async function analyzeImage(
   fetchImpl: typeof fetch = fetch,
   baseUrl: string | undefined = process.env.EXPO_PUBLIC_API_URL,
   hint?: string,
+  lang?: string,
 ): Promise<AnalysisResult> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -23,7 +24,7 @@ export async function analyzeImage(
     const res = await fetchImpl(endpoint(baseUrl), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(hint ? { image: base64, hint } : { image: base64 }),
+      body: JSON.stringify({ image: base64, ...(hint ? { hint } : {}), ...(lang ? { lang } : {}) }),
       signal: controller.signal,
     });
 
