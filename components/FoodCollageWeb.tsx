@@ -14,8 +14,8 @@ export default function FoodCollageWeb() {
   const mounted = useMounted();
   const s = mounted ? Math.max(0.55, Math.min(1, (width - 80) / 440)) : 1;
   return (
-    <View style={[styles.wrap, { height: 420 * s }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <View style={[styles.cards, { paddingTop: 20 * s }]}>
+    <View style={[styles.wrap, { height: 460 * s }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <View style={[styles.cards, { paddingTop: 70 * s }]}>
         <BounceCards
           images={PHOTOS}
           containerWidth={440 * s}
@@ -30,11 +30,11 @@ export default function FoodCollageWeb() {
           pushDistance={110 * s}
         />
       </View>
-      <Sticker />
-      <Chip pos={{ top: '2%', left: '2%' }} text="Protein 38 g" bg="#E6F7EC" fg="#14653A" />
-      <Chip pos={{ bottom: '8%', left: '0%' }} text="Carbs 54 g" bg="#E6F0FF" fg="#1B4F9C" />
-      <Chip pos={{ bottom: '4%', right: '4%' }} text="Fat 22 g" bg="#FFF3D1" fg="#7A5500" />
-      <Chip pos={{ top: '2%', left: '34%' }} text="Example · 520 kcal" bg="#1B1B1B" fg="#FFFFFF" />
+      <Sticker size={Math.round(124 * Math.max(0.78, s))} />
+      <Chip pos={{ top: 0, left: 0 }} text="Protein 38 g" bg="#E6F7EC" fg="#14653A" />
+      <Chip pos={{ bottom: 0, left: '2%' }} text="Carbs 54 g" bg="#E6F0FF" fg="#1B4F9C" />
+      <Chip pos={{ bottom: 0, right: '2%' }} text="Fat 22 g" bg="#FFF3D1" fg="#7A5500" />
+      <Chip pos={{ top: '16%', left: 0 }} text="Example · 520 kcal" bg="#1B1B1B" fg="#FFFFFF" />
     </View>
   );
 }

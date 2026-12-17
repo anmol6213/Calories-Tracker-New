@@ -6,7 +6,7 @@ import { fonts } from '@/constants/theme';
 const native = Platform.OS !== 'web';
 
 /** Flat round sticker that wobbles slowly. */
-export function Sticker() {
+export function Sticker({ size = 124 }: { size?: number }) {
   const v = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     const t = { duration: 2600, easing: Easing.inOut(Easing.sin), useNativeDriver: native };
@@ -15,10 +15,11 @@ export function Sticker() {
     return () => loop.stop();
   }, [v]);
   const rotate = v.interpolate({ inputRange: [0, 1], outputRange: ['-14deg', '-4deg'] });
+  const tx = [styles.stickerText, { fontSize: Math.max(10, Math.round(size * 0.113)), lineHeight: Math.round(size * 0.145) }];
   return (
-    <Animated.View style={[styles.sticker, { transform: [{ rotate }] }]}>
-      <Text style={styles.stickerText}>PHOTO IN.</Text>
-      <Text style={styles.stickerText}>CALORIES OUT.</Text>
+    <Animated.View style={[styles.sticker, { width: size, height: size, borderRadius: size / 2, transform: [{ rotate }] }]}>
+      <Text style={tx}>PHOTO IN.</Text>
+      <Text style={tx}>CALORIES OUT.</Text>
     </Animated.View>
   );
 }

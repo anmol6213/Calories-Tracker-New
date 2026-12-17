@@ -1,3 +1,4 @@
+import { CountText } from '@/components/Anim';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Button from '@/components/Button';
@@ -25,7 +26,7 @@ export default function TodayCard({ totals, meals, goal, onGoalChange, compact }
       <View style={[styles.top, !compact && styles.topStacked]}>
         <DayDonut meals={meals} total={totals.calories} goal={goal} size={compact ? 120 : 176} />
         <View style={[styles.summary, !compact && styles.summaryCentered]}>
-          <Text style={styles.left}>{left >= 0 ? left : -left}</Text>
+          <CountText style={styles.left} value={left >= 0 ? left : -left} />
           <Text style={styles.leftUnit}>{left >= 0 ? 'kcal left today' : 'kcal over today'}</Text>
           {!editing ? (
             <Pressable

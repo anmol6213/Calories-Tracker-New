@@ -1,16 +1,19 @@
 import React from 'react';
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ScrollReveal } from '@/components/Anim';
 import { useIsWide } from '@/hooks/useIsWide';
 import { colors, fonts, radius, space, type } from '@/constants/theme';
 
 const STEPS = ['Snap a photo of your meal', 'Check each item and portion', 'Save it and watch the day fill up'];
 
-function Tile({ title, body, style }: { title: string; body: string; style?: StyleProp<ViewStyle> }) {
+function Tile({ title, body, style, delay }: { title: string; body: string; style?: StyleProp<ViewStyle>; delay?: number }) {
   return (
-    <View style={[styles.tile, style]}>
-      <Text style={styles.tileTitle}>{title}</Text>
-      <Text style={type.small}>{body}</Text>
-    </View>
+    <ScrollReveal delay={delay} style={style}>
+      <View style={[styles.tile, styles.grow]}>
+        <Text style={styles.tileTitle}>{title}</Text>
+        <Text style={type.small}>{body}</Text>
+      </View>
+    </ScrollReveal>
   );
 }
 
@@ -19,25 +22,29 @@ export default function HowItWorks() {
   const row = [styles.row, wide && styles.rowWide];
   return (
     <View style={styles.wrap}>
-      <Text style={type.label}>How it works</Text>
-      <Text style={[type.display, styles.heading]}>Snap. Check. Track.</Text>
+      <ScrollReveal>
+        <Text style={type.label}>How it works</Text>
+        <Text style={[type.display, styles.heading]}>Snap. Check. Track.</Text>
+      </ScrollReveal>
       <View style={row}>
-        <View style={[styles.tile, styles.hot, wide && { flex: 1.3 }]}>
-          {STEPS.map((s, i) => (
-            <View key={s} style={styles.step}>
-              <Text style={styles.stepN}>{i + 1}</Text>
-              <Text style={styles.stepT}>{s}</Text>
-            </View>
-          ))}
-        </View>
+        <ScrollReveal style={wide && { flex: 1.3 }}>
+          <View style={[styles.tile, styles.hot, styles.grow]}>
+            {STEPS.map((s, i) => (
+              <View key={s} style={styles.step}>
+                <Text style={styles.stepN}>{i + 1}</Text>
+                <Text style={styles.stepT}>{s}</Text>
+              </View>
+            ))}
+          </View>
+        </ScrollReveal>
         <View style={[styles.col, wide && { flex: 1 }]}>
-          <Tile title="Private by default" body="No account needed, and your photos aren’t stored." />
-          <Tile title="Any cuisine" body="From pasta and sushi to dal and tacos." />
+          <Tile delay={90} title="Private by default" body="No account needed, and your photos aren’t stored." />
+          <Tile delay={180} title="Any cuisine" body="From pasta and sushi to dal and tacos." />
         </View>
       </View>
       <View style={row}>
-        <Tile title="Fix anything in a tap" body="Change a portion or correct a dish when the guess is off." style={wide && { flex: 1 }} />
-        <Tile title="Your day at a glance" body="A daily ring and diary show what’s left of your goal." style={wide && { flex: 1 }} />
+        <Tile delay={0} title="Fix anything in a tap" body="Change a portion or correct a dish when the guess is off." style={wide && { flex: 1 }} />
+        <Tile delay={120} title="Your day at a glance" body="A daily ring and diary show what’s left of your goal." style={wide && { flex: 1 }} />
       </View>
     </View>
   );
@@ -49,6 +56,7 @@ const styles = StyleSheet.create({
   row: { gap: space.md },
   rowWide: { flexDirection: 'row' },
   col: { gap: space.md },
+  grow: { flexGrow: 1 },
   tile: { backgroundColor: colors.card, borderRadius: radius.card + 6, padding: space.lg, borderWidth: 1, borderColor: colors.border, gap: 8 },
   tileTitle: { fontSize: 19, fontWeight: '800', color: colors.text },
   hot: { backgroundColor: colors.accent, borderColor: colors.accent, gap: space.md, justifyContent: 'center' },

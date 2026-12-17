@@ -11,7 +11,7 @@ import Marquee from '@/components/Marquee';
 import HowItWorks from '@/components/HowItWorks';
 import LoadingNote from '@/components/LoadingNote';
 import QuickAdd from '@/components/QuickAdd';
-import { Reveal } from '@/components/Anim';
+import { Reveal, ScrollReveal } from '@/components/Anim';
 import ResultCard from '@/components/ResultCard';
 import Screen, { useIsWide } from '@/components/Screen';
 import FoodCollage from '@/components/FoodCollage';
@@ -227,22 +227,30 @@ export default function ScanScreen() {
 
   const hero = (
     <View style={[styles.hero, !wide && styles.heroSm]}>
-      <Reveal style={[styles.heroText, !wide && styles.heroColSm]}>
+      <View style={[styles.heroText, !wide && styles.heroColSm]}>
+        <Reveal>
         <View style={styles.pill}>
           <View style={styles.pillDot} />
           <Text style={styles.pillText}>AI photo calorie counter</Text>
         </View>
+        </Reveal>
+        <Reveal delay={110}>
         <Text accessibilityRole="header" style={[type.hero, styles.heroTitle, !wide && styles.heroTitleSm]}>
           Know what’s on your <Text style={styles.mark}>plate.</Text>
         </Text>
+        </Reveal>
+        <Reveal delay={220}>
         <Text style={[type.body, styles.heroLead, !wide && styles.heroLeadSm]}>
           Snap a photo of any meal. Get calories and macros for every item on the plate, then fix the portion in a tap. Free, no account, and your photos aren’t stored.
         </Text>
+        </Reveal>
+        <Reveal delay={330}>
         <View style={[styles.heroCta, !wide && styles.heroCtaSm]}>
           <Button label="Scan a meal" onPress={() => run('library')} disabled={busy} />
         </View>
-      </Reveal>
-      <Reveal delay={160} style={[styles.heroArt, !wide && styles.heroColSm]}>
+        </Reveal>
+      </View>
+      <Reveal delay={260} style={[styles.heroArt, !wide && styles.heroColSm]}>
         <FoodCollage />
       </Reveal>
     </View>
@@ -260,19 +268,19 @@ export default function ScanScreen() {
 
       {wide ? (
         <View style={styles.cols}>
-          <View style={styles.main}>{scanColumn}</View>
+          <View style={styles.main}><ScrollReveal>{scanColumn}</ScrollReveal></View>
           <View style={styles.side}>
-              {sideColumn}
-              {diary}
-          {quick}
+              <ScrollReveal delay={80}>{sideColumn}</ScrollReveal>
+              <ScrollReveal delay={140}>{diary}</ScrollReveal>
+          <ScrollReveal delay={200}>{quick}</ScrollReveal>
             </View>
         </View>
       ) : (
         <View style={styles.stack}>
-          {sideColumn}
-          {scanColumn}
-          {diary}
-          {quick}
+          <ScrollReveal delay={80}>{sideColumn}</ScrollReveal>
+          <ScrollReveal>{scanColumn}</ScrollReveal>
+          <ScrollReveal delay={140}>{diary}</ScrollReveal>
+          <ScrollReveal delay={200}>{quick}</ScrollReveal>
         </View>
       )}
 

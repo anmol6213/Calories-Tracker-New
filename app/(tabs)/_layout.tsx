@@ -12,6 +12,7 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
+        animation: 'fade',
         tabBarPosition: 'bottom',
         tabBarVariant: 'uikit',
         tabBarActiveTintColor: wide ? colors.cream : colors.accent,
