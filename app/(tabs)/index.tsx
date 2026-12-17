@@ -34,11 +34,6 @@ function friendly(e: unknown): string {
   return m || 'Something went wrong. Please try again.';
 }
 
-function greeting() {
-  const h = new Date().getHours();
-  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-}
-
 export default function ScanScreen() {
   const wide = useIsWide();
   const [phase, setPhase] = useState<Phase>('idle');
@@ -230,35 +225,27 @@ export default function ScanScreen() {
     </Card>
   );
 
-  const hero = wide ? (
-    <View style={styles.hero}>
-      <Reveal style={styles.heroText}>
+  const hero = (
+    <View style={[styles.hero, !wide && styles.heroSm]}>
+      <Reveal style={[styles.heroText, !wide && styles.heroColSm]}>
         <View style={styles.pill}>
           <View style={styles.pillDot} />
           <Text style={styles.pillText}>AI photo calorie counter</Text>
         </View>
-        <Text accessibilityRole="header" style={[type.hero, styles.heroTitle]}>
+        <Text accessibilityRole="header" style={[type.hero, styles.heroTitle, !wide && styles.heroTitleSm]}>
           Know what’s on your <Text style={styles.mark}>plate.</Text>
         </Text>
-        <Text style={[type.body, styles.heroLead]}>
+        <Text style={[type.body, styles.heroLead, !wide && styles.heroLeadSm]}>
           Snap a photo of any meal. Get calories and macros for every item on the plate, then fix the portion in a tap. Free, no account, and your photos aren’t stored.
         </Text>
-        <View style={styles.heroCta}>
+        <View style={[styles.heroCta, !wide && styles.heroCtaSm]}>
           <Button label="Scan a meal" onPress={() => run('library')} disabled={busy} />
         </View>
       </Reveal>
-      <Reveal delay={160} style={styles.heroArt}>
+      <Reveal delay={160} style={[styles.heroArt, !wide && styles.heroColSm]}>
         <FoodCollage />
       </Reveal>
     </View>
-  ) : (
-    <>
-      <Text style={[type.label, styles.eyebrow]}>{greeting()}</Text>
-      <Text accessibilityRole="header" style={[type.display, styles.title]}>
-        Aaj kay <Text style={styles.titleItalic}>khalla?</Text>
-      </Text>
-      <Text style={[type.body, styles.lead]}>Snap your plate, fix the portion, and the day fills up on its own.</Text>
-    </>
   );
 
   return (
@@ -303,6 +290,11 @@ const styles = StyleSheet.create({
   heroTitle: { marginTop: space.md, marginBottom: space.md, color: colors.text },
   heroLead: { fontSize: 18, lineHeight: 28, color: colors.muted, maxWidth: 520 },
   heroCta: { marginTop: space.xl, width: 250 },
+  heroSm: { flexDirection: 'column', alignItems: 'stretch', padding: 24, gap: space.lg, borderRadius: 32 },
+  heroColSm: { flexGrow: 0, flexShrink: 0, flexBasis: 'auto', width: '100%', paddingHorizontal: 0 },
+  heroTitleSm: { fontSize: 44, lineHeight: 50 },
+  heroLeadSm: { fontSize: 16, lineHeight: 24 },
+  heroCtaSm: { width: '100%' },
   mark: { color: '#E8590C' },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', backgroundColor: '#FFFFFF', borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
   pillDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent },

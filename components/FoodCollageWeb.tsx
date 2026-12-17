@@ -1,18 +1,34 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import BounceCards from '@/components/fx/BounceCards';
 import { Chip, Sticker } from '@/components/FoodBits';
+import { useMounted } from '@/hooks/useMounted';
 
 // Free-to-use photos from Pexels (https://www.pexels.com/license/).
 const px = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=500`;
 const PHOTOS = [1640777, 4828250, 3794378, 3872373].map(px);
 
-/** Springy fan of food photos (React Bits BounceCards) with chips and a sticker. Decorative only. */
+/** Springy fan of food photos (React Bits BounceCards) with chips and a sticker. Scales down on phones. */
 export default function FoodCollageWeb() {
+  const { width } = useWindowDimensions();
+  const mounted = useMounted();
+  const s = mounted ? Math.max(0.55, Math.min(1, (width - 80) / 440)) : 1;
   return (
-    <View style={styles.wrap} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <View style={styles.cards}>
-        <BounceCards images={PHOTOS} containerWidth={440} containerHeight={380} cardSize={180} spread={80} rotation={9} arc={26} borderWidth={6} radius={28} bounciness={0.7} pushDistance={110} />
+    <View style={[styles.wrap, { height: 420 * s }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <View style={[styles.cards, { paddingTop: 20 * s }]}>
+        <BounceCards
+          images={PHOTOS}
+          containerWidth={440 * s}
+          containerHeight={380 * s}
+          cardSize={180 * s}
+          spread={80 * s}
+          rotation={9}
+          arc={26 * s}
+          borderWidth={Math.max(4, 6 * s)}
+          radius={28 * s}
+          bounciness={0.7}
+          pushDistance={110 * s}
+        />
       </View>
       <Sticker />
       <Chip pos={{ top: '2%', left: '2%' }} text="Protein 38 g" bg="#E6F7EC" fg="#14653A" />
@@ -24,6 +40,6 @@ export default function FoodCollageWeb() {
 }
 
 const styles = StyleSheet.create({
-  wrap: { width: '100%', maxWidth: 460, height: 420, alignSelf: 'center' },
-  cards: { alignItems: 'center', paddingTop: 20 },
+  wrap: { width: '100%', maxWidth: 460, alignSelf: 'center' },
+  cards: { alignItems: 'center' },
 });
